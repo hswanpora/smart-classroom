@@ -1,0 +1,25 @@
+{
+  "name": "Smart Classroom - HS Wanpora",
+  "short_name": "Smart Classroom",
+  "description": "Class 9 & 10 IT/ITES and Mathematics learning app by Mubark Ahmad, Educator at HS WANPORA.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F8F9FA",
+  "theme_color": "#1A237E",
+  "icons": [
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

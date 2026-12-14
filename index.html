@@ -1,0 +1,2583 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Smart Classroom • Mubark Ahmad • HS WANPORA</title>
+  <meta name="theme-color" content="#0061A4" />
+  <meta name="description" content="Smart Classroom Android App for Class 9 & 10 IT/ITES and Mathematics by Mubark Ahmad, Educator at HS WANPORA." />
+  
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            mdPrimary: {
+              light: '#0061A4',
+              dark: '#9ECAFF',
+              containerLight: '#D1E4FF',
+              containerDark: '#00497D',
+            },
+            mdSecondary: {
+              light: '#006C4C',
+              dark: '#6CDBAC',
+              containerLight: '#89F8C7',
+              containerDark: '#005138',
+            },
+            mdSurface: {
+              light: '#F8F9FF',
+              dark: '#0F1419',
+              cardLight: '#FFFFFF',
+              cardDark: '#192028',
+              variantLight: '#E1E7F2',
+              variantDark: '#242E3A'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * { -webkit-tap-highlight-color: transparent; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    
+    @media (min-width: 640px) {
+      .android-shell {
+        box-shadow: 0 25px 65px -12px rgba(0, 0, 0, 0.35), 0 0 0 10px #1e293b, 0 0 0 12px #334155;
+      }
+      .dark .android-shell {
+        box-shadow: 0 25px 70px -12px rgba(0, 0, 0, 0.75), 0 0 0 10px #090d12, 0 0 0 12px #1e293b;
+      }
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-view { animation: fadeSlideUp 0.25s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; }
+  </style>
+</head>
+<body class="bg-slate-200 dark:bg-slate-950 text-slate-900 dark:text-slate-100 min-h-screen flex items-center justify-center sm:py-6 transition-colors duration-300 overflow-x-hidden">
+
+  <!-- Android Mobile App Shell -->
+  <div id="app-frame" class="android-shell relative w-full sm:w-[412px] h-[100dvh] sm:h-[850px] sm:rounded-[38px] bg-mdSurface-light dark:bg-mdSurface-dark flex flex-col overflow-hidden transition-colors duration-300">
+
+    <!-- Realistic Android Status Bar (Visible on Desktop Frame) -->
+    <div class="hidden sm:flex items-center justify-between px-6 pt-2.5 pb-1 text-[11px] font-semibold text-slate-700 dark:text-slate-300 select-none bg-mdSurface-light dark:bg-mdSurface-dark z-30">
+      <span id="status-clock">13:15</span>
+      <div class="w-3.5 h-3.5 rounded-full bg-slate-900 dark:bg-black border border-slate-700"></div>
+      <div class="flex items-center gap-1.5">
+        <i data-lucide="wifi" class="w-3.5 h-3.5"></i>
+        <i data-lucide="signal" class="w-3.5 h-3.5"></i>
+        <div class="flex items-center gap-0.5">
+          <span>99%</span>
+          <i data-lucide="battery-charging" class="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400"></i>
+        </div>
+      </div>
+    </div>
+
+    <!-- Top Material 3 App Bar -->
+    <header id="top-app-bar" class="hidden px-3.5 py-2.5 flex items-center justify-between border-b border-slate-200/80 dark:border-slate-800/80 bg-mdSurface-light/95 dark:bg-mdSurface-dark/95 backdrop-blur-md z-20 gap-1.5">
+      <div class="flex items-center gap-2 min-w-0">
+        <div class="w-9 h-9 rounded-2xl bg-gradient-to-br from-[#0061A4] to-[#006C4C] flex items-center justify-center text-white shadow-sm shrink-0">
+          <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-sm font-extrabold tracking-tight text-slate-900 dark:text-white truncate">Smart Classroom</h1>
+          <p class="text-[10px] font-medium text-slate-500 dark:text-slate-400 truncate">Mubark Ahmad • HS WANPORA</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1 shrink-0">
+        <!-- Live Sync Status Pill (Opens Cloud Sync Settings Modal) -->
+        <button onclick="openCloudSyncModal()" id="sync-status-pill" title="Cloud Sync Settings" class="px-2 py-1.5 rounded-full text-[10px] font-bold flex items-center gap-1 transition active:scale-95 bg-amber-100 text-amber-800 dark:bg-amber-950/80 dark:text-amber-300 border border-amber-300/60 dark:border-amber-800">
+          <span id="sync-dot" class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span>
+          <span id="sync-pill-text">Demo Sync</span>
+        </button>
+
+        <!-- Role Switcher Pill -->
+        <button onclick="handleHeaderRoleClick()" id="role-pill-btn" class="px-2 py-1.5 rounded-full text-[10px] font-bold flex items-center gap-1 transition-all active:scale-95 bg-[#D1E4FF] text-[#00497D] dark:bg-[#00497D] dark:text-[#D1E4FF]">
+          <i data-lucide="user-check" class="w-3 h-3"></i>
+          <span id="role-pill-label">Class 9</span>
+        </button>
+
+        <!-- Light/Dark Theme Toggle -->
+        <button onclick="toggleTheme()" aria-label="Toggle Theme" class="w-8 h-8 rounded-full flex items-center justify-center bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-slate-300/70 dark:hover:bg-slate-700 transition active:scale-90">
+          <i data-lucide="sun" class="w-3.5 h-3.5 hidden dark:block text-amber-400"></i>
+          <i data-lucide="moon" class="w-3.5 h-3.5 block dark:hidden text-slate-700"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- Live Sync / Action Toast Notification Banner -->
+    <div id="toast-banner" class="pointer-events-none fixed sm:absolute top-14 left-3 right-3 z-50 flex justify-center transition-all duration-300 opacity-0 -translate-y-3">
+      <div class="bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 px-3.5 py-2.5 rounded-2xl shadow-xl text-xs font-bold flex items-center gap-2 max-w-full border border-slate-700/50 dark:border-slate-300">
+        <i data-lucide="radio" class="w-4 h-4 text-emerald-400 dark:text-emerald-600 shrink-0 animate-pulse"></i>
+        <span id="toast-message" class="truncate">Synced with HS WANPORA</span>
+      </div>
+    </div>
+
+    <!-- MAIN SCROLLABLE CONTENT CONTAINER -->
+    <main id="main-scroll" class="flex-1 overflow-y-auto no-scrollbar relative">
+
+      <!-- 0. WELCOME / ROLE & CLASS SELECTION SCREEN -->
+      <section id="screen-welcome" class="min-h-full flex flex-col justify-between p-5 animate-view">
+        <div class="flex items-center justify-between">
+          <button onclick="openCloudSyncModal()" class="px-3 py-1.5 rounded-full text-[11px] font-bold bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
+            <span id="welcome-sync-dot" class="w-2 h-2 rounded-full bg-amber-500"></span>
+            <span id="welcome-sync-label">Configure Firebase Sync</span>
+          </button>
+          <button onclick="toggleTheme()" class="p-2.5 rounded-full bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+            <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-amber-400"></i>
+            <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+          </button>
+        </div>
+
+        <div class="my-auto space-y-5 py-3">
+          <!-- Brand Emblem -->
+          <div class="text-center space-y-2">
+            <div class="w-16 h-16 mx-auto rounded-3xl bg-gradient-to-br from-[#0061A4] via-[#0077B6] to-[#006C4C] flex items-center justify-center text-white shadow-lg shadow-blue-900/20">
+              <i data-lucide="school" class="w-8 h-8"></i>
+            </div>
+            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-blue-100 dark:bg-blue-950/70 text-[#0061A4] dark:text-[#9ECAFF] text-[11px] font-bold tracking-wide uppercase">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+              HS WANPORA • Live Digital Campus
+            </div>
+            <h1 class="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">Smart Classroom</h1>
+            <p class="text-xs text-slate-500 dark:text-slate-400 max-w-[300px] mx-auto leading-relaxed">
+              Real-time Android teaching & learning platform strictly for <strong class="text-slate-700 dark:text-slate-200">Class 9 & 10</strong> <span class="text-[#0061A4] dark:text-[#9ECAFF] font-semibold">IT/ITES</span> and <span class="text-[#006C4C] dark:text-[#6CDBAC] font-semibold">Mathematics</span>.
+            </p>
+          </div>
+
+          <!-- Role Selection Cards -->
+          <div class="space-y-3 pt-1">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 px-1">Student Auto-Sync Portals</p>
+            <div class="grid grid-cols-2 gap-3">
+              <button onclick="enterAsStudent(9)" class="group p-4 rounded-3xl bg-white dark:bg-mdSurface-cardDark border border-slate-200/90 dark:border-slate-800 hover:border-[#0061A4] dark:hover:border-[#9ECAFF] text-left transition-all shadow-sm active:scale-95">
+                <div class="w-10 h-10 rounded-2xl bg-[#D1E4FF] dark:bg-[#00497D] text-[#0061A4] dark:text-[#9ECAFF] flex items-center justify-center mb-3 group-hover:scale-105 transition">
+                  <span class="font-extrabold text-base">9th</span>
+                </div>
+                <h3 class="font-bold text-sm text-slate-900 dark:text-white">Class 9 Student</h3>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">IT/ITES & Maths</p>
+              </button>
+
+              <button onclick="enterAsStudent(10)" class="group p-4 rounded-3xl bg-white dark:bg-mdSurface-cardDark border border-slate-200/90 dark:border-slate-800 hover:border-[#006C4C] dark:hover:border-[#6CDBAC] text-left transition-all shadow-sm active:scale-95">
+                <div class="w-10 h-10 rounded-2xl bg-[#89F8C7] dark:bg-[#005138] text-[#006C4C] dark:text-[#6CDBAC] flex items-center justify-center mb-3 group-hover:scale-105 transition">
+                  <span class="font-extrabold text-base">10th</span>
+                </div>
+                <h3 class="font-bold text-sm text-slate-900 dark:text-white">Class 10 Student</h3>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">IT/ITES & Maths</p>
+              </button>
+            </div>
+
+            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500 px-1 pt-2">Verified Educator Studio</p>
+            <button onclick="openTeacherLoginModal()" class="w-full p-4 rounded-3xl bg-gradient-to-r from-[#0061A4] to-[#005138] text-white text-left flex items-center justify-between shadow-md hover:opacity-95 transition active:scale-[0.98]">
+              <div class="flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-2xl bg-white/15 backdrop-blur-sm flex items-center justify-center shrink-0">
+                  <i data-lucide="shield-check" class="w-6 h-6 text-white"></i>
+                </div>
+                <div>
+                  <div class="flex items-center gap-1.5">
+                    <h3 class="font-bold text-sm">Teacher Mode</h3>
+                    <span class="text-[10px] px-2 py-0.5 rounded-full bg-white/20 font-semibold">Live Publish</span>
+                  </div>
+                  <p class="text-xs text-blue-100 mt-0.5">Mubark Ahmad • Educator</p>
+                </div>
+              </div>
+              <i data-lucide="arrow-right" class="w-5 h-5 text-white/80"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Developer Attribution Footer Badge -->
+        <footer class="pt-3 pb-1 text-center">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-200/80 dark:bg-slate-800/90 border border-slate-300/60 dark:border-slate-700/60">
+            <i data-lucide="code-2" class="w-3.5 h-3.5 text-[#0061A4] dark:text-[#9ECAFF]"></i>
+            <span class="text-[11px] font-bold text-slate-700 dark:text-slate-200">Mubark Ahmad • Educator at HS WANPORA</span>
+          </div>
+        </footer>
+      </section>
+
+      <!-- 1. HOME TAB (Student Auto-Sync Dashboard & Teacher Publishing Studio) -->
+      <section id="tab-home" class="hidden p-4 pb-24 space-y-5 animate-view">
+        
+        <!-- A. STUDENT HOME VIEW -->
+        <div id="home-student-view" class="space-y-5">
+          <!-- Hero Greeting & Live Sync Banner -->
+          <div class="p-4 rounded-3xl bg-gradient-to-br from-[#0061A4] via-[#005591] to-[#006C4C] text-white shadow-md relative overflow-hidden">
+            <div class="relative z-10">
+              <div class="flex items-center justify-between gap-2">
+                <span id="student-class-badge" class="px-2.5 py-1 rounded-full bg-white/20 text-[11px] font-bold backdrop-blur-sm">Class 9 • Auto-Sync Active</span>
+                <button onclick="switchStudentClass()" class="text-[11px] font-semibold underline decoration-white/60 hover:decoration-white flex items-center gap-1 shrink-0">
+                  Switch Class <i data-lucide="repeat" class="w-3 h-3"></i>
+                </button>
+              </div>
+              <h2 class="text-lg font-extrabold mt-2.5">Welcome, Class <span id="hero-class-num">9</span> Scholar!</h2>
+              <p class="text-xs text-blue-100 mt-0.5">Live Curriculum by Mubark Ahmad • Educator at HS WANPORA</p>
+
+              <!-- Overall Progress Bar -->
+              <div class="mt-4 bg-black/20 rounded-2xl p-3 backdrop-blur-sm">
+                <div class="flex justify-between text-[11px] font-semibold mb-1.5">
+                  <span>Syllabus Completion</span>
+                  <span id="overall-progress-text">0%</span>
+                </div>
+                <div class="w-full h-2 bg-white/20 rounded-full overflow-hidden">
+                  <div id="overall-progress-bar" class="h-full bg-emerald-300 rounded-full transition-all duration-500" style="width: 0%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Subject Cards (IT/ITES & Mathematics) -->
+          <div>
+            <div class="flex items-center justify-between mb-2.5 px-1">
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Your Core Subjects</h3>
+              <button onclick="switchTab('subjects')" class="text-xs font-bold text-[#0061A4] dark:text-[#9ECAFF]">Open All Notes</button>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <!-- IT/ITES Card -->
+              <div onclick="openSubjectFromHome('IT')" class="cursor-pointer p-3.5 rounded-3xl bg-white dark:bg-mdSurface-cardDark border border-slate-200/80 dark:border-slate-800 shadow-sm hover:border-[#0061A4] transition active:scale-95">
+                <div class="w-9 h-9 rounded-2xl bg-[#D1E4FF] dark:bg-[#00497D] text-[#0061A4] dark:text-[#9ECAFF] flex items-center justify-center mb-2.5">
+                  <i data-lucide="monitor-smartphone" class="w-5 h-5"></i>
+                </div>
+                <h4 class="font-bold text-sm text-slate-900 dark:text-white">IT / ITES</h4>
+                <p id="home-it-count" class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">0/5 Chapters</p>
+                <div class="w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full mt-2.5 overflow-hidden">
+                  <div id="home-it-bar" class="h-full bg-[#0061A4] dark:bg-[#9ECAFF] rounded-full transition-all" style="width: 0%"></div>
+                </div>
+              </div>
+
+              <!-- Mathematics Card -->
+              <div onclick="openSubjectFromHome('MATH')" class="cursor-pointer p-3.5 rounded-3xl bg-white dark:bg-mdSurface-cardDark border border-slate-200/80 dark:border-slate-800 shadow-sm hover:border-[#006C4C] transition active:scale-95">
+                <div class="w-9 h-9 rounded-2xl bg-[#89F8C7] dark:bg-[#005138] text-[#006C4C] dark:text-[#6CDBAC] flex items-center justify-center mb-2.5">
+                  <i data-lucide="sigma" class="w-5 h-5"></i>
+                </div>
+                <h4 class="font-bold text-sm text-slate-900 dark:text-white">Mathematics</h4>
+                <p id="home-math-count" class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">0/10 Chapters</p>
+                <div class="w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full mt-2.5 overflow-hidden">
+                  <div id="home-math-bar" class="h-full bg-[#006C4C] dark:bg-[#6CDBAC] rounded-full transition-all" style="width: 0%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live Teacher Announcements -->
+          <div>
+            <div class="flex items-center justify-between mb-2.5 px-1">
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+                <i data-lucide="megaphone" class="w-3.5 h-3.5 text-[#0061A4] dark:text-[#9ECAFF]"></i>
+                Live Notices • HS WANPORA
+              </h3>
+            </div>
+            <div id="student-announcements-list" class="space-y-2.5"></div>
+          </div>
+
+          <!-- Active Homework & Practical Tasks -->
+          <div>
+            <div class="flex items-center justify-between mb-2.5 px-1">
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+                <i data-lucide="clipboard-check" class="w-3.5 h-3.5 text-[#006C4C] dark:text-[#6CDBAC]"></i>
+                Homework & Practicals
+              </h3>
+            </div>
+            <div id="student-assignments-list" class="space-y-2.5"></div>
+          </div>
+        </div>
+
+        <!-- B. TEACHER PUBLISHING STUDIO (MUBARK AHMAD) -->
+        <div id="home-teacher-view" class="hidden space-y-5">
+          <!-- Verified Educator Profile Card -->
+          <div class="p-4 rounded-3xl bg-gradient-to-r from-slate-900 to-slate-800 dark:from-[#00497D] dark:to-[#005138] text-white shadow-md">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-12 h-12 rounded-2xl bg-white/15 flex items-center justify-center font-extrabold text-lg shrink-0">MA</div>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <span class="px-2 py-0.5 rounded-full bg-emerald-500/25 text-emerald-300 text-[10px] font-bold uppercase tracking-wider flex items-center gap-1">
+                      <i data-lucide="badge-check" class="w-3 h-3"></i> Verified Teacher
+                    </span>
+                  </div>
+                  <h2 class="text-base font-extrabold mt-0.5 truncate">Mubark Ahmad</h2>
+                  <p class="text-[11px] text-slate-300 truncate">Educator at HS WANPORA • IT/ITES & Maths</p>
+                </div>
+              </div>
+              <button onclick="logoutTeacher()" title="Sign Out Teacher" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs shrink-0">
+                <i data-lucide="log-out" class="w-4 h-4"></i>
+              </button>
+            </div>
+
+            <!-- Live Stats -->
+            <div class="grid grid-cols-3 gap-2 mt-4 pt-3 border-t border-white/10 text-center">
+              <div class="bg-white/10 rounded-2xl p-2">
+                <div id="stat-total-chapters" class="text-base font-extrabold">30</div>
+                <div class="text-[10px] text-slate-300">Study Notes</div>
+              </div>
+              <div class="bg-white/10 rounded-2xl p-2">
+                <div id="stat-total-tasks" class="text-base font-extrabold">4</div>
+                <div class="text-[10px] text-slate-300">Homework</div>
+              </div>
+              <div class="bg-white/10 rounded-2xl p-2">
+                <div id="stat-total-notices" class="text-base font-extrabold">2</div>
+                <div class="text-[10px] text-slate-300">Notices</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Publishing Studio Tabs -->
+          <div class="space-y-3">
+            <div class="flex items-center justify-between px-1">
+              <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
+                <i data-lucide="radio" class="w-3.5 h-3.5 text-emerald-500"></i>
+                + Publish Content (Auto-Syncs to Students)
+              </h3>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2">
+              <button onclick="showTeacherForm('chapter')" id="t-btn-chapter" class="p-2.5 rounded-2xl text-[11px] font-bold bg-[#0061A4] text-white shadow-sm transition">
+                + Study Note
+              </button>
+              <button onclick="showTeacherForm('task')" id="t-btn-task" class="p-2.5 rounded-2xl text-[11px] font-bold bg-white dark:bg-mdSurface-cardDark text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 transition">
+                + Homework
+              </button>
+              <button onclick="showTeacherForm('notice')" id="t-btn-notice" class="p-2.5 rounded-2xl text-[11px] font-bold bg-white dark:bg-mdSurface-cardDark text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 transition">
+                + Notice
+              </button>
+            </div>
+          </div>
+
+          <!-- Form 1: Upload Study Note -->
+          <form id="form-teacher-chapter" onsubmit="handleAddChapter(event)" class="p-4 rounded-3xl bg-white dark:bg-mdSurface-cardDark border border-slate-200/80 dark:border-slate-800 space-y-3 shadow-sm">
+            <h3 class="text-sm font-extrabold flex items-center gap-2 text-[#0061A4] dark:text-[#9ECAFF]">
+              <i data-lucide="book-plus" class="w-4 h-4"></i>
+              Upload New Study Note
+            </h3>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="text-[11px] font-bold text-slate-500">Class</label>
+                <select id="chap-class" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold outline-none">
+                  <option value="9">Class 9</option>
+                  <option value="10">Class 10</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-[11px] font-bold text-slate-500">Subject</label>
+                <select id="chap-subject" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold outline-none">
+                  <option value="IT">IT / ITES</option>
+                  <option value="MATH">Mathematics</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="text-[11px] font-bold text-slate-500">Chapter / Topic Title *</label>
+              <input id="chap-title" type="text" required placeholder="e.g., SQL SELECT & WHERE Clause Lab" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs outline-none focus:ring-2 focus:ring-[#0061A4]" />
+            </div>
+            <div>
+              <label class="text-[11px] font-bold text-slate-500">Key Concepts (One point per line) *</label>
+              <textarea id="chap-concepts" required rows="2" placeholder="Point 1&#10;Point 2" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs outline-none focus:ring-2 focus:ring-[#0061A4]"></textarea>
+            </div>
+            <div>
+              <label class="text-[11px] font-bold text-slate-500">Shortcuts / Formulas / SQL Syntax *</label>
+              <input id="chap-formula" type="text" required placeholder="e.g., SELECT * FROM Students WHERE Marks >= 75;" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-mono outline-none focus:ring-2 focus:ring-[#0061A4]" />
+            </div>
+            <div>
+              <label class="text-[11px] font-bold text-slate-500">Worked Example *</label>
+              <textarea id="chap-example" required rows="2" placeholder="Step-by-step example or practical solution..." class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs outline-none focus:ring-2 focus:ring-[#0061A4]"></textarea>
+            </div>
+            <div>
+              <label class="text-[11px] font-bold text-slate-500">External Resource / PDF URL (Optional)</label>
+              <input id="chap-url" type="url" placeholder="https://drive.google.com/..." class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs outline-none focus:ring-2 focus:ring-[#0061A4]" />
+            </div>
+            <button type="submit" class="w-full py-3 rounded-2xl bg-[#0061A4] hover:bg-[#004f87] text-white text-xs font-bold shadow-sm transition active:scale-98 flex items-center justify-center gap-1.5">
+              <i data-lucide="send" class="w-3.5 h-3.5"></i>
+              Publish Study Note to All Students
+            </button>
+          </form>
+
+          <!-- Form 2: Assign Homework / Practical -->
+          <form id="form-teacher-task" onsubmit="handlePostTask(event)" class="hidden p-4 rounded-3xl bg-white dark:bg-mdSurface-cardDark border border-slate-200/80 dark:border-slate-800 space-y-3 shadow-sm">
+            <h3 class="text-sm font-extrabold flex items-center gap-2 text-[#006C4C] dark:text-[#6CDBAC]">
+              <i data-lucide="clipboard-list" class="w-4 h-4"></i>
+              Assign Homework / Practical
+            </h3>
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="text-[11px] font-bold text-slate-500">Class</label>
+                <select id="task-class" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold outline-none">
+                  <option value="9">Class 9</option>
+                  <option value="10">Class 10</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-[11px] font-bold text-slate-500">Subject</label>
+                <select id="task-subject" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold outline-none">
+                  <option value="IT">IT / ITES</option>
+                  <option value="MATH">Mathematics</option>
+                </select>
+              </div>
+            </div>
+            <div>
+              <label class="text-[11px] font-bold text-slate-500">Task Title *</label>
+              <input id="task-title" type="text" required placeholder="e.g., LibreOffice Calc Goal Seek Practical" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs outline-none focus:ring-2 focus:ring-[#006C4C]" />
+            </div>
+            <div>
+              <label class="text-[11px] font-bold text-slate-500">Instructions / Description</label>
+              <textarea id="task-desc" rows="2" placeholder="Describe steps or textbook exercise numbers..." class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs outline-none focus:ring-2 focus:ring-[#006C4C]"></textarea>
+            </div>
+            <div>
+              <label class="text-[11px] font-bold text-slate-500">Due Date *</label>
+              <input id="task-due" type="date" required class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs outline-none" />
+            </div>
+            <button type="submit" class="w-full py-3 rounded-2xl bg-[#006C4C] hover:bg-[#00553c] text-white text-xs font-bold shadow-sm transition active:scale-98 flex items-center justify-center gap-1.5">
+              <i data-lucide="send" class="w-3.5 h-3.5"></i>
+              Broadcast Homework to Students
+            </button>
+          </form>
+
+          <!-- Form 3: Post Notice -->
+          <form id="form-teacher-notice" onsubmit="handlePostNotice(event)" class="hidden p-4 rounded-3xl bg-white dark:bg-mdSurface-cardDark border border-slate-200/80 dark:border-slate-800 space-y-3 shadow-sm">
+            <h3 class="text-sm font-extrabold flex items-center gap-2 text-[#0061A4] dark:text-[#9ECAFF]">
+              <i data-lucide="megaphone" class="w-4 h-4"></i>
+              Post School Notice
+            </h3>
+            <div>
+              <label class="text-[11px] font-bold text-slate-500">Target Audience</label>
+              <select id="notice-class" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold outline-none">
+                <option value="ALL">All Classes (Class 9 & Class 10)</option>
+                <option value="9">Class 9 Only</option>
+                <option value="10">Class 10 Only</option>
+              </select>
+            </div>
+            <div>
+              <label class="text-[11px] font-bold text-slate-500">Notice Title *</label>
+              <input id="notice-title" type="text" required placeholder="e.g., IT/ITES Practical Lab Schedule" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs outline-none focus:ring-2 focus:ring-[#0061A4]" />
+            </div>
+            <div>
+              <label class="text-[11px] font-bold text-slate-500">Message *</label>
+              <textarea id="notice-text" required rows="2" placeholder="Write announcement for HS WANPORA students..." class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs outline-none focus:ring-2 focus:ring-[#0061A4]"></textarea>
+            </div>
+            <button type="submit" class="w-full py-3 rounded-2xl bg-[#0061A4] hover:bg-[#004f87] text-white text-xs font-bold shadow-sm transition active:scale-98 flex items-center justify-center gap-1.5">
+              <i data-lucide="send" class="w-3.5 h-3.5"></i>
+              Publish Notice Instantly
+            </button>
+          </form>
+
+          <!-- Teacher's Published Items Manager (Allows Deletion) -->
+          <div class="space-y-2.5">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400 px-1">Published Live Content (Manage & Delete)</h3>
+            <div id="teacher-feed-list" class="space-y-2"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. SUBJECTS & STUDY SHEETS TAB -->
+      <section id="tab-subjects" class="hidden p-4 pb-24 space-y-4 animate-view">
+        <div>
+          <h2 class="text-lg font-extrabold text-slate-900 dark:text-white">Curriculum & Study Sheets</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">JKBOSE / NCERT Class 9 & 10 • IT/ITES & Mathematics</p>
+        </div>
+
+        <!-- Class Segmented Control -->
+        <div class="p-1 rounded-2xl bg-slate-200/80 dark:bg-slate-800 grid grid-cols-2 gap-1">
+          <button onclick="setSubjectFilterClass(9)" id="sub-class-9" class="py-2 rounded-xl text-xs font-bold transition bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm">
+            Class 9
+          </button>
+          <button onclick="setSubjectFilterClass(10)" id="sub-class-10" class="py-2 rounded-xl text-xs font-bold transition text-slate-600 dark:text-slate-400">
+            Class 10
+          </button>
+        </div>
+
+        <!-- Subject Filter Chips -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+          <button onclick="setSubjectFilterType('ALL')" id="sub-type-ALL" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-900 dark:bg-white text-white dark:text-slate-900 transition shrink-0">
+            All Subjects
+          </button>
+          <button onclick="setSubjectFilterType('IT')" id="sub-type-IT" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-white dark:bg-mdSurface-cardDark text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 transition flex items-center gap-1.5 shrink-0">
+            <i data-lucide="cpu" class="w-3.5 h-3.5 text-[#0061A4] dark:text-[#9ECAFF]"></i> IT/ITES
+          </button>
+          <button onclick="setSubjectFilterType('MATH')" id="sub-type-MATH" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-white dark:bg-mdSurface-cardDark text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 transition flex items-center gap-1.5 shrink-0">
+            <i data-lucide="calculator" class="w-3.5 h-3.5 text-[#006C4C] dark:text-[#6CDBAC]"></i> Mathematics
+          </button>
+        </div>
+
+        <!-- Chapters List -->
+        <div id="chapters-container" class="space-y-3"></div>
+      </section>
+
+      <!-- 3. PRACTICE QUIZ TAB -->
+      <section id="tab-practice" class="hidden p-4 pb-24 space-y-4 animate-view">
+        <div class="flex items-center justify-between">
+          <div>
+            <h2 class="text-lg font-extrabold text-slate-900 dark:text-white">Practice Quiz Lab</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Topic-wise MCQ Assessments</p>
+          </div>
+          <div class="px-3 py-1.5 rounded-2xl bg-amber-100 dark:bg-amber-950/70 text-amber-800 dark:text-amber-300 text-xs font-extrabold flex items-center gap-1">
+            <i data-lucide="trophy" class="w-3.5 h-3.5"></i>
+            <span id="quiz-best-badge">Best: 0/5</span>
+          </div>
+        </div>
+
+        <!-- Quiz Filter Selectors -->
+        <div class="grid grid-cols-2 gap-2">
+          <div class="p-1 rounded-2xl bg-slate-200/80 dark:bg-slate-800 grid grid-cols-2 gap-1">
+            <button onclick="setQuizClass(9)" id="quiz-class-9" class="py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-700 shadow-sm">Class 9</button>
+            <button onclick="setQuizClass(10)" id="quiz-class-10" class="py-1.5 rounded-xl text-xs font-bold text-slate-500">Class 10</button>
+          </div>
+          <div class="p-1 rounded-2xl bg-slate-200/80 dark:bg-slate-800 grid grid-cols-2 gap-1">
+            <button onclick="setQuizSubject('IT')" id="quiz-sub-IT" class="py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-700 shadow-sm">IT/ITES</button>
+            <button onclick="setQuizSubject('MATH')" id="quiz-sub-MATH" class="py-1.5 rounded-xl text-xs font-bold text-slate-500">Maths</button>
+          </div>
+        </div>
+
+        <!-- Quiz Active Card -->
+        <div id="quiz-card" class="p-4 rounded-3xl bg-white dark:bg-mdSurface-cardDark border border-slate-200/80 dark:border-slate-800 shadow-sm space-y-4">
+          <div class="flex items-center justify-between text-xs font-bold">
+            <span id="quiz-q-counter" class="text-[#0061A4] dark:text-[#9ECAFF]">Question 1 of 5</span>
+            <span id="quiz-live-score" class="text-slate-500">Score: 0</span>
+          </div>
+          <div class="w-full h-1.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+            <div id="quiz-progress-bar" class="h-full bg-[#0061A4] dark:bg-[#9ECAFF] transition-all duration-300" style="width: 20%"></div>
+          </div>
+
+          <h3 id="quiz-question-text" class="text-sm font-bold leading-snug text-slate-900 dark:text-white pt-1"></h3>
+
+          <div id="quiz-options-list" class="space-y-2.5"></div>
+
+          <div id="quiz-explanation-box" class="hidden p-3.5 rounded-2xl bg-blue-50 dark:bg-slate-800/90 border border-blue-200/70 dark:border-slate-700 text-xs space-y-1">
+            <div id="quiz-feedback-title" class="font-extrabold"></div>
+            <p id="quiz-explanation-text" class="text-slate-600 dark:text-slate-300 leading-relaxed"></p>
+          </div>
+
+          <button id="quiz-next-btn" onclick="nextQuizQuestion()" class="hidden w-full py-3 rounded-2xl bg-[#0061A4] text-white text-xs font-bold shadow-sm active:scale-98 transition">
+            Next Question
+          </button>
+        </div>
+
+        <!-- Quiz Summary Card -->
+        <div id="quiz-summary-card" class="hidden p-6 rounded-3xl bg-white dark:bg-mdSurface-cardDark border border-slate-200/80 dark:border-slate-800 text-center space-y-4 shadow-sm">
+          <div class="w-16 h-16 mx-auto rounded-3xl bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+            <i data-lucide="award" class="w-9 h-9"></i>
+          </div>
+          <div>
+            <h3 class="text-lg font-extrabold">Practice Complete!</h3>
+            <p id="quiz-summary-subtitle" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Class 9 • IT/ITES</p>
+          </div>
+          <div class="py-3 px-4 rounded-2xl bg-slate-100 dark:bg-slate-800/80 inline-block">
+            <span id="quiz-final-score" class="text-2xl font-extrabold text-[#0061A4] dark:text-[#9ECAFF]">4 / 5</span>
+            <span class="block text-[11px] font-semibold text-slate-500 mt-0.5">Final Accuracy Score</span>
+          </div>
+          <button onclick="resetCurrentQuiz()" class="w-full py-3 rounded-2xl bg-[#0061A4] text-white text-xs font-bold shadow-sm active:scale-98 transition">
+            Retry Assessment
+          </button>
+        </div>
+      </section>
+
+      <!-- 4. ABOUT & APK INFO TAB -->
+      <section id="tab-about" class="hidden p-4 pb-24 space-y-4 animate-view">
+        <!-- Developer Attribution Hero Card -->
+        <div class="p-5 rounded-3xl bg-gradient-to-br from-[#0061A4] to-[#006C4C] text-white shadow-md relative overflow-hidden">
+          <div class="flex items-center gap-3.5">
+            <div class="w-14 h-14 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center text-xl font-extrabold border border-white/25 shrink-0">
+              MA
+            </div>
+            <div>
+              <span class="px-2.5 py-0.5 rounded-full bg-white/20 text-[10px] font-bold uppercase tracking-wider">Developer & Educator</span>
+              <h2 class="text-lg font-extrabold mt-1">Mubark Ahmad</h2>
+              <p class="text-xs text-blue-100 font-medium">Educator at HS WANPORA</p>
+            </div>
+          </div>
+          <p class="text-xs text-white/90 mt-4 leading-relaxed bg-black/15 p-3 rounded-2xl">
+            "Built to deliver instant, cloud-synchronized digital study notes, practical tasks, and self-assessments in IT/ITES and Mathematics for Class 9 and 10 students at HS WANPORA."
+          </p>
+        </div>
+
+        <!-- Cloud Sync & Offline Status Card -->
+        <div class="p-4 rounded-3xl bg-white dark:bg-mdSurface-cardDark border border-slate-200/80 dark:border-slate-800 space-y-3 shadow-sm">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Cloud & Offline Architecture</h3>
+            <span id="about-sync-badge" class="px-2.5 py-1 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 text-[10px] font-extrabold">
+              Local Live Demo
+            </span>
+          </div>
+
+          <div class="divide-y divide-slate-100 dark:divide-slate-800 text-xs">
+            <div class="py-2.5 flex justify-between">
+              <span class="text-slate-500 dark:text-slate-400">App Name</span>
+              <span class="font-bold">Smart Classroom</span>
+            </div>
+            <div class="py-2.5 flex justify-between">
+              <span class="text-slate-500 dark:text-slate-400">Build Target</span>
+              <span class="font-mono font-semibold">Android APK / PWA v2.0</span>
+            </div>
+            <div class="py-2.5 flex justify-between">
+              <span class="text-slate-500 dark:text-slate-400">Institution</span>
+              <span class="font-bold">HS WANPORA</span>
+            </div>
+            <div class="py-2.5 flex justify-between">
+              <span class="text-slate-500 dark:text-slate-400">Strict Scope</span>
+              <span class="font-bold text-[#0061A4] dark:text-[#9ECAFF]">Class 9 & 10 • IT/ITES & Maths</span>
+            </div>
+            <div class="py-2.5 flex justify-between">
+              <span class="text-slate-500 dark:text-slate-400">Offline Cache</span>
+              <span class="font-bold text-emerald-600 dark:text-emerald-400">Enabled (LocalStorage)</span>
+            </div>
+          </div>
+
+          <button onclick="openCloudSyncModal()" class="w-full py-2.5 px-4 rounded-2xl bg-[#D1E4FF] dark:bg-[#00497D] text-[#00497D] dark:text-[#D1E4FF] text-xs font-bold flex items-center justify-between transition">
+            <span>Configure Firebase Cloud Database</span>
+            <i data-lucide="cloud-cog" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Session Controls -->
+        <div class="p-4 rounded-3xl bg-white dark:bg-mdSurface-cardDark border border-slate-200/80 dark:border-slate-800 space-y-2.5 shadow-sm">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 dark:text-slate-400">Session Controls</h3>
+          <button onclick="returnToWelcome()" class="w-full py-2.5 px-4 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold flex items-center justify-between transition">
+            <span>Role & Class Selection Screen</span>
+            <i data-lucide="users" class="w-4 h-4"></i>
+          </button>
+          <button onclick="resetDemoData()" class="w-full py-2.5 px-4 rounded-2xl bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 text-xs font-bold flex items-center justify-between transition">
+            <span>Reset Local Progress & Default Data</span>
+            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ======================================================================= -->
+    <!-- MODAL 1: STUDY SHEET READER DRAWER                                      -->
+    <!-- ======================================================================= -->
+    <div id="study-sheet-modal" class="hidden absolute inset-0 z-40 bg-black/50 backdrop-blur-xs flex flex-col justify-end transition-opacity">
+      <div class="bg-mdSurface-light dark:bg-mdSurface-cardDark w-full max-h-[88%] rounded-t-[32px] flex flex-col shadow-2xl border-t border-slate-200 dark:border-slate-700 animate-view">
+        <div class="pt-3 pb-1 flex justify-center">
+          <div class="w-10 h-1.5 rounded-full bg-slate-300 dark:bg-slate-700"></div>
+        </div>
+
+        <div class="px-5 py-3 border-b border-slate-200/80 dark:border-slate-800 flex items-start justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span id="modal-chap-badge" class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase bg-[#D1E4FF] text-[#00497D] dark:bg-[#00497D] dark:text-[#D1E4FF]">Class 9 • IT/ITES</span>
+              <span id="modal-chap-author-badge" class="hidden px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">By Mubark Ahmad • HS WANPORA</span>
+            </div>
+            <h3 id="modal-chap-title" class="text-base font-extrabold mt-1.5 leading-snug">Chapter Title</h3>
+          </div>
+          <button onclick="closeStudySheet()" class="p-2 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 shrink-0">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <div class="p-5 overflow-y-auto no-scrollbar space-y-4 text-xs">
+          <div class="space-y-2">
+            <h4 class="font-extrabold uppercase tracking-wider text-[11px] text-[#0061A4] dark:text-[#9ECAFF] flex items-center gap-1.5">
+              <i data-lucide="lightbulb" class="w-3.5 h-3.5"></i> Key Concepts
+            </h4>
+            <ul id="modal-chap-concepts" class="space-y-1.5 text-slate-700 dark:text-slate-300 list-disc pl-4 leading-relaxed"></ul>
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-slate-900 dark:bg-slate-950 text-emerald-300 font-mono text-[11px] space-y-1.5 border border-slate-800">
+            <div class="text-[10px] uppercase tracking-wider text-slate-400 font-sans font-bold flex items-center gap-1.5">
+              <i data-lucide="terminal" class="w-3.5 h-3.5 text-emerald-400"></i>
+              <span id="modal-formula-label">Formulas / LibreOffice Shortcuts</span>
+            </div>
+            <div id="modal-chap-formula" class="leading-relaxed whitespace-pre-line"></div>
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-blue-50/80 dark:bg-slate-800/80 border border-blue-200/70 dark:border-slate-700 space-y-1.5">
+            <h4 class="font-extrabold uppercase tracking-wider text-[11px] text-[#006C4C] dark:text-[#6CDBAC] flex items-center gap-1.5">
+              <i data-lucide="check-square" class="w-3.5 h-3.5"></i> Worked Example / Lab Application
+            </h4>
+            <p id="modal-chap-example" class="text-slate-700 dark:text-slate-200 leading-relaxed whitespace-pre-line"></p>
+          </div>
+
+          <!-- Optional External PDF / Study Link -->
+          <div id="modal-resource-box" class="hidden">
+            <a id="modal-resource-link" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-2xl bg-[#D1E4FF] dark:bg-[#00497D] text-[#00497D] dark:text-[#D1E4FF] font-bold text-xs flex items-center justify-between">
+              <span class="flex items-center gap-2"><i data-lucide="file-text" class="w-4 h-4"></i> Open Attached PDF / Resource Link</span>
+              <i data-lucide="external-link" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="p-4 border-t border-slate-200/80 dark:border-slate-800 bg-mdSurface-light dark:bg-mdSurface-cardDark">
+          <button id="modal-complete-btn" onclick="toggleChapterCompletionFromModal()" class="w-full py-3 rounded-2xl font-bold text-xs flex items-center justify-center gap-2 transition active:scale-98">
+            <i data-lucide="check-circle" class="w-4 h-4"></i>
+            <span id="modal-complete-text">Mark Chapter Completed</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ======================================================================= -->
+    <!-- MODAL 2: TEACHER AUTHENTICATION MODAL (MUBARK AHMAD)                    -->
+    <!-- ======================================================================= -->
+    <div id="teacher-login-modal" class="hidden absolute inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+      <div class="bg-mdSurface-light dark:bg-mdSurface-cardDark w-full max-w-[360px] rounded-[28px] p-5 shadow-2xl border border-slate-200 dark:border-slate-700 space-y-4 animate-view">
+        <div class="flex items-start justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#0061A4] to-[#006C4C] text-white flex items-center justify-center font-extrabold text-sm">MA</div>
+            <div>
+              <h3 class="text-base font-extrabold">Teacher Authentication</h3>
+              <p class="text-[11px] text-slate-500 dark:text-slate-400">Mubark Ahmad • Educator at HS WANPORA</p>
+            </div>
+          </div>
+          <button onclick="closeTeacherLoginModal()" class="p-1.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <!-- Mode Indicator inside Login Modal -->
+        <div id="login-mode-banner" class="p-3 rounded-2xl bg-blue-50 dark:bg-slate-800/90 text-[11px] text-slate-600 dark:text-slate-300 leading-relaxed">
+          Running in <strong>Local Live Demo Mode</strong>. Use passcode <code class="font-mono font-bold text-[#0061A4] dark:text-[#9ECAFF]">wanpora</code> or tap Instant Demo Sign-In below.
+        </div>
+
+        <!-- Firebase Email/Password Form (Shown when Firebase is configured) -->
+        <form id="firebase-teacher-form" onsubmit="handleTeacherFirebaseLogin(event)" class="hidden space-y-3">
+          <div>
+            <label class="text-[11px] font-bold text-slate-500">Educator Email</label>
+            <input id="teacher-email" type="email" required placeholder="mubark.ahmad@hswanpora.edu.in" class="w-full mt-1 px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs outline-none focus:ring-2 focus:ring-[#0061A4]" />
+          </div>
+          <div>
+            <label class="text-[11px] font-bold text-slate-500">Password</label>
+            <input id="teacher-password" type="password" required placeholder="••••••••" class="w-full mt-1 px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs outline-none focus:ring-2 focus:ring-[#0061A4]" />
+          </div>
+          <p id="teacher-login-error" class="hidden text-[11px] font-bold text-rose-500"></p>
+          <button type="submit" class="w-full py-3 rounded-2xl bg-[#0061A4] text-white text-xs font-bold shadow-sm active:scale-98 transition">
+            Sign In with Firebase Auth
+          </button>
+        </form>
+
+        <!-- Local Demo Passcode Form (Shown when Firebase is not yet configured) -->
+        <form id="demo-teacher-form" onsubmit="handleTeacherDemoLogin(event)" class="space-y-3">
+          <div>
+            <label class="text-[11px] font-bold text-slate-500">Educator Passcode</label>
+            <input id="demo-passcode" type="password" value="wanpora" required class="w-full mt-1 px-3 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-mono outline-none focus:ring-2 focus:ring-[#0061A4]" />
+          </div>
+          <p id="demo-login-error" class="hidden text-[11px] font-bold text-rose-500"></p>
+          <button type="submit" class="w-full py-3 rounded-2xl bg-[#0061A4] text-white text-xs font-bold shadow-sm active:scale-98 transition">
+            Verify & Open Teacher Studio
+          </button>
+          <button type="button" onclick="instantDemoTeacherSignIn()" class="w-full py-2.5 rounded-2xl bg-[#89F8C7] dark:bg-[#005138] text-[#005138] dark:text-[#89F8C7] text-xs font-bold active:scale-98 transition">
+            1-Tap Demo Teacher Sign-In
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- ======================================================================= -->
+    <!-- MODAL 3: CLOUD SYNC SETTINGS (FIREBASE CONFIG MODAL)                    -->
+    <!-- ======================================================================= -->
+    <div id="cloud-sync-modal" class="hidden absolute inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+      <div class="bg-mdSurface-light dark:bg-mdSurface-cardDark w-full max-w-[375px] max-h-[90%] overflow-y-auto no-scrollbar rounded-[28px] p-5 shadow-2xl border border-slate-200 dark:border-slate-700 space-y-3.5 animate-view">
+        <div class="flex items-start justify-between">
+          <div>
+            <span class="px-2 py-0.5 rounded-full bg-blue-100 dark:bg-blue-950 text-[#0061A4] dark:text-[#9ECAFF] text-[10px] font-extrabold uppercase">Firebase Realtime DB</span>
+            <h3 class="text-base font-extrabold mt-1">Cloud Sync Settings</h3>
+          </div>
+          <button onclick="closeCloudSyncModal()" class="p-1.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+
+        <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+          Paste your Firebase Web App <code class="font-mono text-[#0061A4] dark:text-[#9ECAFF]">firebaseConfig</code> JSON below to enable live internet sync across all HS WANPORA student phones.
+        </p>
+
+        <form onsubmit="saveFirebaseConfig(event)" class="space-y-3">
+          <div>
+            <label class="text-[11px] font-bold text-slate-500">Firebase Config JSON</label>
+            <textarea id="firebase-config-input" rows="5" placeholder='{
+  "apiKey": "AIzaSy...",
+  "authDomain": "smart-classroom-hs.firebaseapp.com",
+  "databaseURL": "https://smart-classroom-hs-default-rtdb.firebaseio.com",
+  "projectId": "smart-classroom-hs"
+}' class="w-full mt-1 p-3 rounded-2xl bg-slate-900 text-emerald-300 font-mono text-[11px] outline-none focus:ring-2 focus:ring-[#0061A4]"></textarea>
+          </div>
+          <p id="firebase-config-error" class="hidden text-[11px] font-bold text-rose-500"></p>
+
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="clearFirebaseConfig()" class="py-2.5 rounded-2xl bg-slate-200 dark:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200">
+              Use Demo Mode
+            </button>
+            <button type="submit" class="py-2.5 rounded-2xl bg-[#0061A4] text-white text-xs font-bold shadow-sm">
+              Connect Live Sync
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- BOTTOM NAVIGATION BAR (Material 3 Style) -->
+    <nav id="bottom-nav" class="hidden absolute bottom-0 inset-x-0 bg-mdSurface-light/95 dark:bg-mdSurface-cardDark/95 backdrop-blur-md border-t border-slate-200/80 dark:border-slate-800 px-2 py-2 grid grid-cols-4 gap-1 z-30">
+      <button onclick="switchTab('home')" id="nav-home" class="nav-item flex flex-col items-center justify-center py-1 rounded-2xl transition">
+        <div class="nav-pill px-4 py-1 rounded-full bg-[#D1E4FF] dark:bg-[#00497D] text-[#0061A4] dark:text-[#9ECAFF] transition">
+          <i data-lucide="home" class="w-4 h-4"></i>
+        </div>
+        <span class="text-[10px] font-extrabold mt-1 text-[#0061A4] dark:text-[#9ECAFF]">Home</span>
+      </button>
+
+      <button onclick="switchTab('subjects')" id="nav-subjects" class="nav-item flex flex-col items-center justify-center py-1 rounded-2xl transition">
+        <div class="nav-pill px-4 py-1 rounded-full text-slate-500 dark:text-slate-400 transition">
+          <i data-lucide="book-open" class="w-4 h-4"></i>
+        </div>
+        <span class="text-[10px] font-semibold mt-1 text-slate-500 dark:text-slate-400">Subjects</span>
+      </button>
+
+      <button onclick="switchTab('practice')" id="nav-practice" class="nav-item flex flex-col items-center justify-center py-1 rounded-2xl transition">
+        <div class="nav-pill px-4 py-1 rounded-full text-slate-500 dark:text-slate-400 transition">
+          <i data-lucide="brain-circuit" class="w-4 h-4"></i>
+        </div>
+        <span class="text-[10px] font-semibold mt-1 text-slate-500 dark:text-slate-400">Practice</span>
+      </button>
+
+      <button onclick="switchTab('about')" id="nav-about" class="nav-item flex flex-col items-center justify-center py-1 rounded-2xl transition">
+        <div class="nav-pill px-4 py-1 rounded-full text-slate-500 dark:text-slate-400 transition">
+          <i data-lucide="info" class="w-4 h-4"></i>
+        </div>
+        <span class="text-[10px] font-semibold mt-1 text-slate-500 dark:text-slate-400">About</span>
+      </button>
+    </nav>
+
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- FIREBASE v10.12.2 MODULAR SDK + BROADCASTCHANNEL REAL-TIME SYNC ENGINE    -->
+  <!-- ========================================================================= -->
+  <script type="module">
+    import { initializeApp, deleteApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getDatabase, ref, push, remove, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+    // Expose Firebase Engine to Global App Controller
+    window.CloudEngine = {
+      isLiveFirebase: false,
+      app: null,
+      db: null,
+      auth: null,
+      channel: null,
+      initialSnapshotDone: { lessons: false, assignments: false, notices: false },
+
+      init() {
+        // Initialize BroadcastChannel for instant multi-tab demo auto-sync
+        if ('BroadcastChannel' in window) {
+          this.channel = new BroadcastChannel('smart_classroom_hs_wanpora');
+          this.channel.onmessage = (event) => {
+            if (event.data && event.data.type === 'SYNC_UPDATE') {
+              window.reloadFromLocalSync(event.data.toastMsg);
+            }
+          };
+        }
+
+        // Also listen for cross-tab localStorage mutations
+        window.addEventListener('storage', (e) => {
+          if (e.key === 'smart_classroom_hs_wanpora_v2') {
+            window.reloadFromLocalSync('New update from Mubark Ahmad!');
+          }
+        });
+
+        // Attempt to initialize Firebase if user saved a valid config
+        const rawConfig = localStorage.getItem('smart_classroom_firebase_config');
+        if (rawConfig) {
+          try {
+            const parsed = JSON.parse(rawConfig);
+            if (parsed && parsed.apiKey && parsed.databaseURL && parsed.projectId) {
+              this.connectFirebase(parsed);
+              return;
+            }
+          } catch (err) {
+            console.warn('Invalid stored Firebase config, falling back to Local Live Demo Mode.');
+          }
+        }
+        window.updateSyncStatusUI(false);
+      },
+
+      async connectFirebase(configObj) {
+        try {
+          if (getApps().length > 0) {
+            await deleteApp(getApps()[0]);
+          }
+          this.app = initializeApp(configObj);
+          this.db = getDatabase(this.app);
+          this.auth = getAuth(this.app);
+          this.isLiveFirebase = true;
+          this.initialSnapshotDone = { lessons: false, assignments: false, notices: false };
+
+          onAuthStateChanged(this.auth, (user) => {
+            if (user && window.appState) {
+              window.appState.teacherVerified = true;
+              window.saveAppState();
+            }
+          });
+
+          // Attach real-time onValue listeners for automatic student updates
+          this.attachRealtimeListeners();
+          window.updateSyncStatusUI(true);
+        } catch (err) {
+          console.error('Firebase initialization failed:', err);
+          this.isLiveFirebase = false;
+          window.updateSyncStatusUI(false);
+          throw err;
+        }
+      },
+
+      attachRealtimeListeners() {
+        if (!this.db) return;
+
+        // 1. Live Lessons / Study Notes Listener
+        onValue(ref(this.db, 'hs_wanpora/lessons'), (snapshot) => {
+          const val = snapshot.val() || {};
+          const list = Object.entries(val).map(([firebaseKey, item]) => ({
+            ...item,
+            id: firebaseKey,
+            firebaseKey
+          })).reverse();
+          window.onRemoteLessonsUpdate(list, this.initialSnapshotDone.lessons);
+          this.initialSnapshotDone.lessons = true;
+        });
+
+        // 2. Live Assignments Listener
+        onValue(ref(this.db, 'hs_wanpora/assignments'), (snapshot) => {
+          const val = snapshot.val() || {};
+          const list = Object.entries(val).map(([firebaseKey, item]) => ({
+            ...item,
+            id: firebaseKey,
+            firebaseKey
+          })).reverse();
+          window.onRemoteAssignmentsUpdate(list, this.initialSnapshotDone.assignments);
+          this.initialSnapshotDone.assignments = true;
+        });
+
+        // 3. Live Notices Listener
+        onValue(ref(this.db, 'hs_wanpora/notices'), (snapshot) => {
+          const val = snapshot.val() || {};
+          const list = Object.entries(val).map(([firebaseKey, item]) => ({
+            ...item,
+            id: firebaseKey,
+            firebaseKey
+          })).reverse();
+          window.onRemoteNoticesUpdate(list, this.initialSnapshotDone.notices);
+          this.initialSnapshotDone.notices = true;
+        });
+      },
+
+      async loginTeacherEmail(email, password) {
+        if (!this.auth) throw new Error('Firebase Auth is not configured.');
+        return await signInWithEmailAndPassword(this.auth, email, password);
+      },
+
+      async logoutTeacherFirebase() {
+        if (this.auth) {
+          await signOut(this.auth);
+        }
+      },
+
+      async publishItem(nodeName, payload, localFallbackFn, toastMsg) {
+        if (this.isLiveFirebase && this.db) {
+          await push(ref(this.db, `hs_wanpora/${nodeName}`), {
+            ...payload,
+            author: 'Mubark Ahmad • Educator at HS WANPORA',
+            timestamp: Date.now()
+          });
+        } else {
+          localFallbackFn();
+          if (this.channel) {
+            this.channel.postMessage({ type: 'SYNC_UPDATE', toastMsg });
+          }
+        }
+      },
+
+      async deleteItem(nodeName, itemId, localFallbackDeleteFn) {
+        if (this.isLiveFirebase && this.db) {
+          await remove(ref(this.db, `hs_wanpora/${nodeName}/${itemId}`));
+        } else {
+          localFallbackDeleteFn();
+          if (this.channel) {
+            this.channel.postMessage({ type: 'SYNC_UPDATE', toastMsg: 'Content updated by Mubark Ahmad' });
+          }
+        }
+      }
+    };
+
+    // Start Cloud Engine once DOM is ready
+    window.addEventListener('DOMContentLoaded', () => {
+      window.CloudEngine.init();
+    });
+  </script>
+
+  <!-- ========================================================================= -->
+  <!-- MAIN APPLICATION DATA & UI CONTROLLER                                     -->
+  <!-- ========================================================================= -->
+  <script>
+    // =========================================================================
+    // 1. COMPLETE JKBOSE / NCERT CURRICULUM (CLASS 9 & 10 — IT/ITES & MATHS ONLY)
+    // =========================================================================
+    const DEFAULT_CHAPTERS = [
+      // --- CLASS 9 IT/ITES (5 Chapters) ---
+      {
+        id: 'c9-it-1', classLevel: 9, subject: 'IT',
+        title: '1. IT & ITeS Industry Fundamentals',
+        summary: 'BPO, BPM, IT applications in education, banking, healthcare & e-governance.',
+        concepts: [
+          'Information Technology (IT) deals with creating, managing, storing, and exchanging digital information.',
+          'ITeS (IT Enabled Services) improves business quality through BPO (Business Process Outsourcing) and BPM (Business Process Management).',
+          'MNCs, ISPs, and GICs (Global In-house Centers) form the backbone of the Indian IT-BPM sector.',
+          'ICT in Education powers Smart Classrooms, LMS platforms, and digital assessments at HS WANPORA.'
+        ],
+        formula: 'IT + Telecom = ITeS (BPO, KPO, Call Centers, Core Banking Solutions)',
+        example: 'Core Banking Solution (CBS): Enables customers to operate bank accounts from any branch, use ATMs, and transfer funds via UPI/NEFT.'
+      },
+      {
+        id: 'c9-it-2', classLevel: 9, subject: 'IT',
+        title: '2. Data Entry & Keyboarding Skills',
+        summary: 'Touch typing technique, home row keys, ergonomics & Net WPM calculation.',
+        concepts: [
+          'Touch typing means typing without looking at the keyboard using muscle memory.',
+          'Home Row Keys: A, S, D, F (left hand) and J, K, L, ; (right hand) with index fingers on tactile F & J bumps.',
+          'Ergonomic Posture: Straight back, elbows at 90 degrees, monitor at eye level (45–70 cm away).',
+          'Typing accuracy should exceed 95% before increasing Words Per Minute (WPM) speed.'
+        ],
+        formula: 'Net WPM = (Total Characters / 5 - Uncorrected Errors) / Time in Minutes',
+        example: 'If a Class 9 student types 250 characters in 2 minutes with 2 errors: Gross = 50/2 = 25 WPM; Net = 25 - (2/2) = 24 WPM.'
+      },
+      {
+        id: 'c9-it-3', classLevel: 9, subject: 'IT',
+        title: '3. Digital Documentation — LibreOffice Writer',
+        summary: 'Formatting, paragraph styles, mail merge, tables & page setup (.odt).',
+        concepts: [
+          'LibreOffice Writer is an open-source word processor saving files in .odt (OpenDocument Text) format.',
+          'Mail Merge combines a Main Document with a Data Source (Calc spreadsheet/Base) to generate personalized letters/certificates.',
+          'Track Changes records insertions and deletions for collaborative teacher-student review.',
+          'Page Setup controls margins, orientation (Portrait/Landscape), headers, and footers.'
+        ],
+        formula: 'Ctrl+N: New | Ctrl+B/I/U: Bold/Italic/Underline | Ctrl+F12: Insert Table | F7: Spelling',
+        example: 'Mail Merge Workflow: Create Student List in Calc -> Insert Fields (<Name>, <RollNo>) in Writer -> Tools > Mail Merge Wizard.'
+      },
+      {
+        id: 'c9-it-4', classLevel: 9, subject: 'IT',
+        title: '4. Electronic Spreadsheet — LibreOffice Calc',
+        summary: 'Formulas, SUM/AVERAGE/IF functions, charts & relative/absolute cell referencing.',
+        concepts: [
+          'Spreadsheet files use .ods extension. Every formula must start with an equals (=) sign.',
+          'Relative Reference (A1) changes when copied; Absolute Reference ($A$1) stays locked; Mixed ($A1 or A$1) locks row or column.',
+          'Common Functions: =SUM(A1:A5), =AVERAGE(B1:B5), =MAX(), =MIN(), =COUNT(), and logical =IF().',
+          'Charts (Column, Bar, Pie, Line) visualize numerical trends clearly.'
+        ],
+        formula: '=IF(D2>=33, "Pass", "Fail")  |  Shift+F4: Toggle Relative/Absolute Reference ($)',
+        example: 'Calculating Percentage: If total marks out of 500 are in cell F2, enter =F2/500*100 in cell G2 and drag the fill handle down.'
+      },
+      {
+        id: 'c9-it-5', classLevel: 9, subject: 'IT',
+        title: '5. Digital Presentation — LibreOffice Impress',
+        summary: 'Slide layouts, master slides, custom animations & slide transitions (.odp).',
+        concepts: [
+          'LibreOffice Impress creates multimedia presentations saved in .odp format.',
+          'Slide Master controls uniform background, logo, font styles, and footer across all slides.',
+          'Slide Transition is the visual effect when moving from one slide to the next.',
+          'Custom Animation applies entrance, emphasis, or exit effects to individual text boxes or shapes.'
+        ],
+        formula: 'F5: Start Slideshow | Shift+F5: Start from Current Slide | Ctrl+M: Insert New Slide',
+        example: 'To place the "HS WANPORA" school header on 20 slides at once: View > Master Slide > Add Header > Close Master View.'
+      },
+
+      // --- CLASS 9 MATHEMATICS (10 Chapters - Full Syllabus) ---
+      {
+        id: 'c9-math-1', classLevel: 9, subject: 'MATH',
+        title: '1. Number Systems',
+        summary: 'Rational & irrational numbers, decimal expansions & laws of exponents.',
+        concepts: [
+          'Rational numbers can be written as p/q (q ≠ 0); their decimal expansion is terminating or non-terminating recurring.',
+          'Irrational numbers (√2, √3, π) have non-terminating, non-recurring decimal expansions.',
+          'Rationalizing the denominator removes radicals from the bottom using conjugate pairs.'
+        ],
+        formula: 'a^m · a^n = a^(m+n) | (a^m)^n = a^(mn) | (√a + √b)(√a - √b) = a - b',
+        example: 'Rationalize 1 / (√5 - √2) = (√5 + √2) / [(√5 - √2)(√5 + √2)] = (√5 + √2) / 3.'
+      },
+      {
+        id: 'c9-math-2', classLevel: 9, subject: 'MATH',
+        title: '2. Polynomials',
+        summary: 'Degree, zeroes, remainder & factor theorems, algebraic identities.',
+        concepts: [
+          'Degree of a polynomial is the highest power of the variable with a non-zero coefficient.',
+          'Remainder Theorem: When p(x) is divided by (x - a), the remainder is p(a).',
+          'Factor Theorem: (x - a) is a factor of p(x) if and only if p(a) = 0.'
+        ],
+        formula: '(x+y+z)² = x²+y²+z²+2xy+2yz+2zx | x³+y³+z³ - 3xyz = (x+y+z)(x²+y²+z²-xy-yz-zx)',
+        example: 'Remainder when p(x) = x³ + 3x² + 3x + 1 is divided by (x + 1): p(-1) = -1 + 3 - 3 + 1 = 0.'
+      },
+      {
+        id: 'c9-math-3', classLevel: 9, subject: 'MATH',
+        title: '3. Coordinate Geometry',
+        summary: 'Cartesian plane quadrants, abscissa (x) and ordinate (y).',
+        concepts: [
+          'Abscissa is the x-coordinate; Ordinate is the y-coordinate. Origin is (0, 0).',
+          'Quadrant Signs: Q1 (+, +), Q2 (-, +), Q3 (-, -), Q4 (+, -).',
+          'Any point on x-axis has form (x, 0); any point on y-axis has form (0, y).'
+        ],
+        formula: 'Q1: (+,+) | Q2: (-,+) | Q3: (-,-) | Q4: (+,-)',
+        example: 'Point (-3, 4) has negative abscissa and positive ordinate, hence lies in Quadrant II.'
+      },
+      {
+        id: 'c9-math-4', classLevel: 9, subject: 'MATH',
+        title: '4. Linear Equations in Two Variables',
+        summary: 'Standard form ax + by + c = 0 and infinitely many solutions.',
+        concepts: [
+          'An equation of the form ax + by + c = 0 (where a, b, c are real numbers and a, b ≠ 0) is a linear equation in two variables.',
+          'A linear equation in two variables has infinitely many solutions.',
+          'Every solution (x, y) represents a point on the straight line graph.'
+        ],
+        formula: 'ax + by + c = 0  |  x = k (line parallel to y-axis)  |  y = k (line parallel to x-axis)',
+        example: 'Find 2 solutions for 2x + y = 7: For x=0, y=7 => (0, 7); For x=2, y=3 => (2, 3).'
+      },
+      {
+        id: 'c9-math-5', classLevel: 9, subject: 'MATH',
+        title: '5. Lines and Angles',
+        summary: 'Linear pair axiom, vertically opposite angles & parallel line transversals.',
+        concepts: [
+          'Linear Pair Axiom: Adjacent angles formed when a ray stands on a line sum to 180°.',
+          'Vertically opposite angles formed by two intersecting lines are equal.',
+          'When a transversal intersects two parallel lines, corresponding angles and alternate interior angles are equal.'
+        ],
+        formula: 'Linear Pair: ∠1 + ∠2 = 180° | Co-interior angles sum = 180°',
+        example: 'If two supplementary angles are in ratio 4:5: 4x + 5x = 180° => x = 20°, so angles are 80° and 100°.'
+      },
+      {
+        id: 'c9-math-6', classLevel: 9, subject: 'MATH',
+        title: '6. Triangles',
+        summary: 'Congruence criteria (SAS, ASA, AAS, SSS, RHS) & isosceles properties.',
+        concepts: [
+          'Two triangles are congruent (≅) if they have exact same shape and size.',
+          'Angles opposite to equal sides of an isosceles triangle are equal.',
+          'CPCTC: Corresponding Parts of Congruent Triangles are Congruent.'
+        ],
+        formula: 'Valid Congruence Rules: SAS, ASA, AAS, SSS, RHS',
+        example: 'In △ABC, if AB = AC and ∠B = 55°, then ∠C = 55° and ∠A = 180° - 110° = 70°.'
+      },
+      {
+        id: 'c9-math-7', classLevel: 9, subject: 'MATH',
+        title: '7. Circles',
+        summary: 'Chord perpendicular bisector, equal chords & cyclic quadrilaterals.',
+        concepts: [
+          'The perpendicular from the center of a circle to a chord bisects the chord.',
+          'The angle subtended by an arc at the center is double the angle subtended at any point on the remaining circle.',
+          'The sum of either pair of opposite angles of a cyclic quadrilateral is 180°.'
+        ],
+        formula: '∠Center = 2 × ∠Circumference | Angle in a semicircle = 90° | Cyclic Quad: ∠A + ∠C = 180°',
+        example: 'If chord length is 8 cm and distance from center is 3 cm: Radius r = √(4² + 3²) = √25 = 5 cm.'
+      },
+      {
+        id: 'c9-math-8', classLevel: 9, subject: 'MATH',
+        title: '8. Heron’s Formula',
+        summary: 'Area of a triangle using semi-perimeter s when all three sides are given.',
+        concepts: [
+          'Heron’s Formula computes the area of any scalene, isosceles, or equilateral triangle from side lengths a, b, c.',
+          'Semi-perimeter s is half the perimeter of the triangle.'
+        ],
+        formula: 's = (a + b + c) / 2   |   Area = √[s(s - a)(s - b)(s - c)]',
+        example: 'Sides 13 cm, 14 cm, 15 cm: s = 21 cm; Area = √(21 × 8 × 7 × 6) = √7056 = 84 cm².'
+      },
+      {
+        id: 'c9-math-9', classLevel: 9, subject: 'MATH',
+        title: '9. Surface Areas and Volumes',
+        summary: 'Right circular cones, spheres & hemispheres surface area and volume.',
+        concepts: [
+          'Slant height l of a cone relates to radius r and vertical height h by l² = r² + h².',
+          'Total Surface Area of a solid hemisphere includes its flat circular base (3πr²).'
+        ],
+        formula: 'Cone CSA = πrl, Vol = (1/3)πr²h | Sphere SA = 4πr², Vol = (4/3)πr³ | Hemisphere TSA = 3πr²',
+        example: 'Volume of sphere with radius 3 cm = (4/3) × π × 3³ = 36π cm³.'
+      },
+      {
+        id: 'c9-math-10', classLevel: 9, subject: 'MATH',
+        title: '10. Statistics',
+        summary: 'Bar graphs, histograms with varying widths & frequency polygons.',
+        concepts: [
+          'Histograms represent continuous grouped frequency distributions with adjacent rectangles.',
+          'For varying class widths, adjusted frequency = (Minimum class size / Class size) × Frequency.',
+          'Class Mark = (Upper Limit + Lower Limit) / 2.'
+        ],
+        formula: 'Class Mark = (Upper Limit + Lower Limit) / 2',
+        example: 'For class interval 20–30, Class Mark = (20 + 30) / 2 = 25.'
+      },
+
+      // --- CLASS 10 IT/ITES (4 Core Units) ---
+      {
+        id: 'c10-it-1', classLevel: 10, subject: 'IT',
+        title: '1. Digital Documentation Advanced — LibreOffice Writer',
+        summary: 'Custom styles, Fill Format mode, image wrapping, templates & Table of Contents.',
+        concepts: [
+          'Styles (Paragraph, Character, Frame, Page, List) ensure consistent formatting across large reports.',
+          'Fill Format Mode lets you apply a selected style rapidly to multiple scattered areas.',
+          'Text Wrapping (Wrap Off, Page Wrap, Optimal, Through) controls how text flows around inserted images.',
+          'Table of Contents (ToC) is automatically generated from Heading 1, Heading 2, and Heading 3 styles.'
+        ],
+        formula: 'F11: Open Styles & Formatting Sidebar | Insert > Table of Contents and Index',
+        example: 'To update a Table of Contents after editing headings: Right-click inside the ToC > Select "Update Index".'
+      },
+      {
+        id: 'c10-it-2', classLevel: 10, subject: 'IT',
+        title: '2. Electronic Spreadsheet Advanced — LibreOffice Calc',
+        summary: 'Data consolidation, subtotals, What-If scenarios, Goal Seek & Macros.',
+        concepts: [
+          'Data Consolidation combines values from multiple sheets into one master summary sheet.',
+          'Subtotals group sorted data and automatically compute SUM, COUNT, or AVERAGE per group.',
+          'Goal Seek works backward from a desired formula target to find the required input value.',
+          'Macros record a sequence of keystrokes/clicks to automate repetitive spreadsheet tasks.'
+        ],
+        formula: 'Data > Consolidate | Tools > Goal Seek | Tools > Macros > Record Macro',
+        example: 'Goal Seek: If Marks = 42 and you need 50% aggregate, set Formula Cell to Aggregate, Target Value to 50, and Variable Cell to Marks.'
+      },
+      {
+        id: 'c10-it-3', classLevel: 10, subject: 'IT',
+        title: '3. Database Management System — LibreOffice Base & SQL',
+        summary: 'RDBMS, Primary/Foreign keys, DDL/DML SQL queries, Forms & Reports.',
+        concepts: [
+          'RDBMS stores data in structured tables (rows = records/tuples, columns = fields/attributes).',
+          'Primary Key uniquely identifies every record in a table (cannot be NULL or duplicate).',
+          'Foreign Key links two tables together by referencing the Primary Key of another table.',
+          'DDL commands (CREATE, ALTER, DROP) define structure; DML commands (SELECT, INSERT, UPDATE, DELETE) manipulate data.'
+        ],
+        formula: 'SELECT Name, Marks FROM Class10 WHERE Marks > 80 ORDER BY Marks DESC;',
+        example: 'Insert Record SQL:\nINSERT INTO Students (RollNo, Name, Class) VALUES (101, "Aamir", 10);'
+      },
+      {
+        id: 'c10-it-4', classLevel: 10, subject: 'IT',
+        title: '4. Web Applications & Security',
+        summary: 'Accessibility options, LAN/WAN networking, cyber safety & strong passwords.',
+        concepts: [
+          'Accessibility Features: Sticky Keys, Filter Keys, Toggle Keys, and High Contrast assist users with impairments.',
+          'Network Types: PAN (Personal), LAN (Local, e.g., HS WANPORA Lab), MAN (City), WAN (Internet).',
+          'Cyber Threats: Phishing (fake emails), Malware, Ransomware, and Identity Theft.',
+          'Strong passwords combine uppercase, lowercase, numbers, and symbols (12+ characters).'
+        ],
+        formula: 'HTTPS = HTTP + SSL/TLS Encryption | Firewall = Monitors & filters network traffic',
+        example: 'Pressing Shift 5 times enables Sticky Keys, allowing Ctrl+Alt+Del to be pressed one key at a time.'
+      },
+
+      // --- CLASS 10 MATHEMATICS (11 Chapters - Full Syllabus) ---
+      {
+        id: 'c10-math-1', classLevel: 10, subject: 'MATH',
+        title: '1. Real Numbers',
+        summary: 'Fundamental Theorem of Arithmetic, HCF/LCM & irrationality proofs.',
+        concepts: [
+          'Fundamental Theorem of Arithmetic: Every composite number can be uniquely factorized as a product of primes.',
+          'For any two positive integers a and b: HCF(a, b) × LCM(a, b) = a × b.',
+          'If prime p divides a², then p divides a (where a is a positive integer).'
+        ],
+        formula: 'HCF(a, b) × LCM(a, b) = a × b',
+        example: 'If HCF(306, 657) = 9, LCM = (306 × 657) / 9 = 34 × 657 = 22,338.'
+      },
+      {
+        id: 'c10-math-2', classLevel: 10, subject: 'MATH',
+        title: '2. Polynomials',
+        summary: 'Geometric meaning of zeroes & relationship between zeroes and coefficients.',
+        concepts: [
+          'The number of zeroes of y = p(x) equals the number of times the graph intersects the x-axis.',
+          'For quadratic polynomial ax² + bx + c, zeroes α and β satisfy sum and product formulas.'
+        ],
+        formula: 'α + β = -b/a   |   α·β = c/a   |   p(x) = k[x² - (α+β)x + αβ]',
+        example: 'For 2x² - 8x + 6: Sum of zeroes = -(-8)/2 = 4; Product of zeroes = 6/2 = 3.'
+      },
+      {
+        id: 'c10-math-3', classLevel: 10, subject: 'MATH',
+        title: '3. Pair of Linear Equations in Two Variables',
+        summary: 'Consistency conditions, graphical, substitution & elimination methods.',
+        concepts: [
+          'Intersecting lines (Unique solution): a₁/a₂ ≠ b₁/b₂.',
+          'Coincident lines (Infinitely many solutions): a₁/a₂ = b₁/b₂ = c₁/c₂.',
+          'Parallel lines (No solution / Inconsistent): a₁/a₂ = b₁/b₂ ≠ c₁/c₂.'
+        ],
+        formula: 'Unique: a₁/a₂ ≠ b₁/b₂ | Infinite: a₁/a₂ = b₁/b₂ = c₁/c₂ | Parallel: a₁/a₂ = b₁/b₂ ≠ c₁/c₂',
+        example: 'Solve x + y = 14 and x - y = 4: Adding gives 2x = 18 => x = 9, y = 5.'
+      },
+      {
+        id: 'c10-math-4', classLevel: 10, subject: 'MATH',
+        title: '4. Quadratic Equations',
+        summary: 'Factorization, quadratic formula & discriminant nature of roots.',
+        concepts: [
+          'Standard quadratic form: ax² + bx + c = 0 (a ≠ 0).',
+          'Discriminant D = b² - 4ac: D > 0 (two distinct real roots), D = 0 (two equal real roots), D < 0 (no real roots).'
+        ],
+        formula: 'x = [-b ± √(b² - 4ac)] / 2a   |   D = b² - 4ac',
+        example: 'For x² - 5x + 6 = 0: D = 25 - 24 = 1 > 0 => x = (5 ± 1)/2 => x = 3, 2.'
+      },
+      {
+        id: 'c10-math-5', classLevel: 10, subject: 'MATH',
+        title: '5. Arithmetic Progressions (AP)',
+        summary: 'Common difference d, nth term a_n, and sum of first n terms S_n.',
+        concepts: [
+          'Each term after the first is obtained by adding a fixed common difference d = a₂ - a₁.',
+          'Common difference d can be positive, negative, or zero.'
+        ],
+        formula: 'a_n = a + (n - 1)d  |  S_n = (n/2)[2a + (n - 1)d]  |  S_n = (n/2)(a + l)',
+        example: '10th term of 2, 7, 12, ...: a₁₀ = 2 + (10 - 1)(5) = 47.'
+      },
+      {
+        id: 'c10-math-6', classLevel: 10, subject: 'MATH',
+        title: '6. Triangles (Similarity)',
+        summary: 'Basic Proportionality Theorem (Thales Theorem) & AAA, SAS, SSS similarity.',
+        concepts: [
+          'BPT (Thales Theorem): A line drawn parallel to one side of a triangle divides the other two sides in the same ratio.',
+          'Two triangles are similar (~) if their corresponding angles are equal and corresponding sides are proportional.'
+        ],
+        formula: 'In △ABC, if DE ∥ BC: AD / DB = AE / EC',
+        example: 'If AD = 1.5 cm, DB = 3 cm, AE = 1 cm and DE ∥ BC, then EC = (3 × 1) / 1.5 = 2 cm.'
+      },
+      {
+        id: 'c10-math-7', classLevel: 10, subject: 'MATH',
+        title: '7. Coordinate Geometry',
+        summary: 'Distance formula, section formula & midpoint coordinates.',
+        concepts: [
+          'Distance formula uses Pythagoras theorem on horizontal and vertical differences.',
+          'Section formula finds coordinates dividing a segment internally in ratio m₁ : m₂.'
+        ],
+        formula: 'd = √[(x₂-x₁)² + (y₂-y₁)²] | Section: ((m₁x₂+m₂x₁)/(m₁+m₂), (m₁y₂+m₂y₁)/(m₁+m₂))',
+        example: 'Distance between (2, 3) and (5, 7) = √[(5-2)² + (7-3)²] = √(9 + 16) = 5 units.'
+      },
+      {
+        id: 'c10-math-8', classLevel: 10, subject: 'MATH',
+        title: '8. Introduction to Trigonometry',
+        summary: 'Trigonometric ratios, standard angle values (0°–90°) & identities.',
+        concepts: [
+          'In a right triangle: sin θ = P/H, cos θ = B/H, tan θ = P/B.',
+          'Standard values: sin 30° = 1/2, sin 45° = 1/√2, sin 60° = √3/2, tan 45° = 1.'
+        ],
+        formula: 'sin²θ + cos²θ = 1  |  1 + tan²θ = sec²θ  |  1 + cot²θ = cosec²θ',
+        example: '2tan²45° + cos²30° - sin²60° = 2(1) + 3/4 - 3/4 = 2.'
+      },
+      {
+        id: 'c10-math-9', classLevel: 10, subject: 'MATH',
+        title: '9. Applications of Trigonometry',
+        summary: 'Line of sight, angle of elevation & angle of depression heights/distances.',
+        concepts: [
+          'Angle of Elevation is formed above the horizontal line when looking upward at an object.',
+          'Angle of Depression is formed below the horizontal line when looking downward.'
+        ],
+        formula: 'tan θ = Height / Base Distance',
+        example: 'Tower shadow = 10√3 m when sun elevation is 30°: Height = 10√3 × tan 30° = 10√3 × (1/√3) = 10 m.'
+      },
+      {
+        id: 'c10-math-10', classLevel: 10, subject: 'MATH',
+        title: '10. Circles (Tangents)',
+        summary: 'Tangent perpendicularity to radius & equal tangents from external point.',
+        concepts: [
+          'A tangent to a circle intersects it in exactly one point and is perpendicular to the radius at the point of contact.',
+          'The lengths of two tangents drawn from an external point to a circle are equal.'
+        ],
+        formula: 'Tangent Length PT = √(OP² - r²)',
+        example: 'Point Q is 13 cm from center and radius is 5 cm: Tangent length = √(13² - 5²) = √144 = 12 cm.'
+      },
+      {
+        id: 'c10-math-11', classLevel: 10, subject: 'MATH',
+        title: '11. Statistics & Probability',
+        summary: 'Grouped Mean, Median, Mode, empirical relation & theoretical probability.',
+        concepts: [
+          'Empirical Relationship: 3 Median = Mode + 2 Mean.',
+          'Probability of an event E lies between 0 and 1: 0 ≤ P(E) ≤ 1, and P(E) + P(not E) = 1.'
+        ],
+        formula: 'Mode = l + [(f₁-f₀)/(2f₁-f₀-f₂)]×h | Median = l + [(n/2 - cf)/f]×h | P(E) = Favorable / Total',
+        example: 'If P(E) = 0.05, probability of "not E" = 1 - 0.05 = 0.95.'
+      }
+    ];
+
+    // =========================================================================
+    // 2. QUIZ QUESTION BANK (20 AUTHENTIC MCQs: 5 PER CLASS & SUBJECT)
+    // =========================================================================
+    const QUIZ_BANK = [
+      // --- CLASS 9 IT/ITES (5 Questions) ---
+      {
+        classLevel: 9, subject: 'IT',
+        q: 'Which file extension is used by default when saving a document in LibreOffice Writer?',
+        options: ['.docx', '.odt', '.ods', '.odp'],
+        answer: 1,
+        explanation: 'LibreOffice Writer uses the OpenDocument Text (.odt) format by default.'
+      },
+      {
+        classLevel: 9, subject: 'IT',
+        q: 'In LibreOffice Calc, which symbol is used to create an Absolute Cell Reference?',
+        options: ['#', '@', '$', '&'],
+        answer: 2,
+        explanation: 'The dollar sign ($), such as $A$1, locks both column and row during formula copying.'
+      },
+      {
+        classLevel: 9, subject: 'IT',
+        q: 'On a standard QWERTY keyboard, which two Home Row keys have tactile bumps for index fingers?',
+        options: ['A and L', 'F and J', 'D and K', 'S and ;'],
+        answer: 1,
+        explanation: 'Keys F (left index) and J (right index) feature small raised ridges to align fingers without looking.'
+      },
+      {
+        classLevel: 9, subject: 'IT',
+        q: 'Which LibreOffice Impress feature lets you apply uniform background and logos to all slides simultaneously?',
+        options: ['Slide Transition', 'Custom Animation', 'Slide Master', 'Navigator'],
+        answer: 2,
+        explanation: 'Slide Master controls global layout, fonts, headers, and background elements across the entire presentation.'
+      },
+      {
+        classLevel: 9, subject: 'IT',
+        q: 'What does BPO stand for in the IT/ITeS industry?',
+        options: ['Basic Program Operation', 'Business Process Outsourcing', 'Binary Protocol Output', 'Business Planning Office'],
+        answer: 1,
+        explanation: 'BPO stands for Business Process Outsourcing—contracting specific business operations to third-party service providers.'
+      },
+
+      // --- CLASS 9 MATHEMATICS (5 Questions) ---
+      {
+        classLevel: 9, subject: 'MATH',
+        q: 'What is the decimal expansion of an irrational number?',
+        options: ['Terminating', 'Non-terminating repeating', 'Non-terminating non-repeating', 'Always an integer'],
+        answer: 2,
+        explanation: 'Irrational numbers like √2 or π have decimal expansions that neither terminate nor repeat.'
+      },
+      {
+        classLevel: 9, subject: 'MATH',
+        q: 'By the Remainder Theorem, if polynomial p(x) is divided by (x - 2), what is the remainder?',
+        options: ['p(-2)', 'p(2)', 'p(0)', '2p(x)'],
+        answer: 1,
+        explanation: 'Dividing p(x) by (x - a) yields remainder p(a). Here a = 2, so the remainder is p(2).'
+      },
+      {
+        classLevel: 9, subject: 'MATH',
+        q: 'In which quadrant does the point (-4, 5) lie on the Cartesian plane?',
+        options: ['Quadrant I', 'Quadrant II', 'Quadrant III', 'Quadrant IV'],
+        answer: 1,
+        explanation: 'Since x is negative (-4) and y is positive (+5), the point lies in Quadrant II (-, +).'
+      },
+      {
+        classLevel: 9, subject: 'MATH',
+        q: 'Which of the following is NOT a valid congruence criterion for two triangles?',
+        options: ['SAS', 'ASA', 'SSA', 'RHS'],
+        answer: 2,
+        explanation: 'SSA (Side-Side-Angle) does not guarantee triangle congruence; valid rules are SAS, ASA, AAS, SSS, and RHS.'
+      },
+      {
+        classLevel: 9, subject: 'MATH',
+        q: 'If a sphere and a hemisphere have the same radius r, what is the ratio of their Total Surface Areas?',
+        options: ['2 : 1', '4 : 3', '3 : 2', '1 : 1'],
+        answer: 1,
+        explanation: 'TSA of Sphere = 4πr², and TSA of Hemisphere = 3πr². Their ratio is 4πr² : 3πr² = 4 : 3.'
+      },
+
+      // --- CLASS 10 IT/ITES (5 Questions) ---
+      {
+        classLevel: 10, subject: 'IT',
+        q: 'Which SQL command is used to retrieve records from a table in LibreOffice Base?',
+        options: ['GET', 'EXTRACT', 'SELECT', 'FETCH'],
+        answer: 2,
+        explanation: 'SELECT is the standard DML command used to query and display data from database tables.'
+      },
+      {
+        classLevel: 10, subject: 'IT',
+        q: 'Which LibreOffice Calc tool calculates the required input value to achieve a specific target formula output?',
+        options: ['Subtotals', 'Goal Seek', 'Data Consolidation', 'Cell Protection'],
+        answer: 1,
+        explanation: 'Goal Seek works backward from a desired result in a formula cell to adjust a single input cell.'
+      },
+      {
+        classLevel: 10, subject: 'IT',
+        q: 'Which key in a relational database uniquely identifies every row in a table and cannot contain NULL values?',
+        options: ['Foreign Key', 'Candidate Key', 'Primary Key', 'Composite Alias'],
+        answer: 2,
+        explanation: 'A Primary Key enforces entity integrity by uniquely identifying each record with non-null values.'
+      },
+      {
+        classLevel: 10, subject: 'IT',
+        q: 'In LibreOffice Writer, which shortcut opens the Styles and Formatting deck?',
+        options: ['F5', 'F7', 'F11', 'F12'],
+        answer: 2,
+        explanation: 'Pressing F11 toggles the Styles & Formatting sidebar in LibreOffice Writer.'
+      },
+      {
+        classLevel: 10, subject: 'IT',
+        q: 'Which accessibility feature allows keyboard shortcuts like Ctrl+Alt+Del to be pressed one key at a time?',
+        options: ['Filter Keys', 'Sticky Keys', 'Toggle Keys', 'Mouse Keys'],
+        answer: 1,
+        explanation: 'Sticky Keys keeps modifier keys (Ctrl, Alt, Shift) active until another key is pressed.'
+      },
+
+      // --- CLASS 10 MATHEMATICS (5 Questions) ---
+      {
+        classLevel: 10, subject: 'MATH',
+        q: 'If α and β are the zeroes of quadratic polynomial 2x² - 8x + 6, what is α + β?',
+        options: ['-4', '4', '3', '-3'],
+        answer: 1,
+        explanation: 'Sum of zeroes α + β = -b/a = -(-8)/2 = 8/2 = 4.'
+      },
+      {
+        classLevel: 10, subject: 'MATH',
+        q: 'What is the nature of roots of a quadratic equation when Discriminant D = b² - 4ac = 0?',
+        options: ['Two distinct real roots', 'Two equal real roots', 'No real roots', 'Irrational unequal roots'],
+        answer: 1,
+        explanation: 'When D = 0, the quadratic formula reduces to x = -b/(2a), giving two real and equal roots.'
+      },
+      {
+        classLevel: 10, subject: 'MATH',
+        q: 'What is the 15th term of the Arithmetic Progression: 3, 8, 13, 18, ...?',
+        options: ['68', '73', '78', '70'],
+        answer: 1,
+        explanation: 'Using a_n = a + (n-1)d: a₁₅ = 3 + (15 - 1)(5) = 3 + 70 = 73.'
+      },
+      {
+        classLevel: 10, subject: 'MATH',
+        q: 'What is the value of (sec²θ - tan²θ) for any acute angle θ?',
+        options: ['0', '1', '-1', '2'],
+        answer: 1,
+        explanation: 'From the fundamental trigonometric identity 1 + tan²θ = sec²θ, we get sec²θ - tan²θ = 1.'
+      },
+      {
+        classLevel: 10, subject: 'MATH',
+        q: 'What is the distance of point P(6, 8) from the origin O(0, 0)?',
+        options: ['14 units', '10 units', '48 units', '2 units'],
+        answer: 1,
+        explanation: 'Distance from origin = √(x² + y²) = √(6² + 8²) = √(36 + 64) = √100 = 10 units.'
+      }
+    ];
+
+    // =========================================================================
+    // 3. STATE MANAGEMENT & REAL-TIME SYNC HOOKS
+    // =========================================================================
+    const STORAGE_KEY = 'smart_classroom_hs_wanpora_v2';
+
+    const defaultState = {
+      role: null, // 'student' | 'teacher' | null
+      teacherVerified: false,
+      studentClass: 9,
+      activeTab: 'home',
+      subFilterClass: 9,
+      subFilterType: 'ALL',
+      quizClass: 9,
+      quizSubject: 'IT',
+      completedChapters: ['c9-it-1', 'c9-math-1'],
+      submittedTasks: [],
+      bestScores: { '9-IT': 0, '9-MATH': 0, '10-IT': 0, '10-MATH': 0 },
+      customChapters: [],
+      announcements: [
+        {
+          id: 'ann-1',
+          classLevel: 'ALL',
+          title: 'Welcome to Live Smart Classroom',
+          text: 'All new study notes, practicals, and notices published here sync automatically to Class 9 & 10 students.',
+          author: 'Mubark Ahmad • Educator at HS WANPORA',
+          date: 'Today',
+          isDefault: true
+        },
+        {
+          id: 'ann-2',
+          classLevel: '10',
+          title: 'Class 10 Practical & Board Revision',
+          text: 'Revise LibreOffice Base SQL queries and Trigonometry identities for Friday assessment.',
+          author: 'Mubark Ahmad • Educator at HS WANPORA',
+          date: 'Yesterday',
+          isDefault: true
+        }
+      ],
+      assignments: [
+        { id: 'task-1', classLevel: 9, subject: 'IT', title: 'Create Mail Merge Invite in LibreOffice Writer', desc: 'Use Calc spreadsheet as data source.', due: '2026-12-18', isDefault: true },
+        { id: 'task-2', classLevel: 9, subject: 'MATH', title: 'Polynomials Remainder Theorem Worksheet', desc: 'Solve Exercise 2.3 Q1 to Q3.', due: '2026-12-19', isDefault: true },
+        { id: 'task-3', classLevel: 10, subject: 'IT', title: 'Write 5 SQL Queries in LibreOffice Base', desc: 'Include SELECT, WHERE, and ORDER BY.', due: '2026-12-18', isDefault: true },
+        { id: 'task-4', classLevel: 10, subject: 'MATH', title: 'Quadratic Equations & Trigonometry Practice Set', desc: 'Complete discriminant analysis problems.', due: '2026-12-20', isDefault: true }
+      ]
+    };
+
+    window.appState = loadAppState();
+    let currentModalChapterId = null;
+    let quizState = { index: 0, score: 0, answered: false };
+
+    function loadAppState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(defaultState));
+        return { ...JSON.parse(JSON.stringify(defaultState)), ...JSON.parse(raw) };
+      } catch (e) {
+        return JSON.parse(JSON.stringify(defaultState));
+      }
+    }
+
+    window.saveAppState = function() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(window.appState));
+      } catch (e) {
+        console.warn('Storage unavailable', e);
+      }
+    };
+
+    // Real-time Sync Callbacks triggered by Firebase onValue() or BroadcastChannel
+    window.reloadFromLocalSync = function(toastMsg) {
+      const fresh = loadAppState();
+      window.appState.customChapters = fresh.customChapters;
+      window.appState.announcements = fresh.announcements;
+      window.appState.assignments = fresh.assignments;
+      if (window.appState.role) {
+        renderCurrentTab();
+        if (toastMsg) showToast(toastMsg);
+      }
+    };
+
+    window.onRemoteLessonsUpdate = function(remoteList, shouldNotify) {
+      window.appState.customChapters = remoteList;
+      window.saveAppState();
+      if (window.appState.role) renderCurrentTab();
+      if (shouldNotify && window.appState.role === 'student') {
+        showToast('New Study Note uploaded by Mubark Ahmad!');
+      }
+    };
+
+    window.onRemoteAssignmentsUpdate = function(remoteList, shouldNotify) {
+      const defaults = defaultState.assignments;
+      window.appState.assignments = [...remoteList, ...defaults];
+      window.saveAppState();
+      if (window.appState.role) renderCurrentTab();
+      if (shouldNotify && window.appState.role === 'student') {
+        showToast('New Homework assigned by Mubark Ahmad!');
+      }
+    };
+
+    window.onRemoteNoticesUpdate = function(remoteList, shouldNotify) {
+      const defaults = defaultState.announcements;
+      window.appState.announcements = [...remoteList, ...defaults];
+      window.saveAppState();
+      if (window.appState.role) renderCurrentTab();
+      if (shouldNotify && window.appState.role === 'student') {
+        showToast('New Notice from Mubark Ahmad • HS WANPORA!');
+      }
+    };
+
+    window.updateSyncStatusUI = function(isLive) {
+      const pill = document.getElementById('sync-status-pill');
+      const dot = document.getElementById('sync-dot');
+      const text = document.getElementById('sync-pill-text');
+      const wDot = document.getElementById('welcome-sync-dot');
+      const wLabel = document.getElementById('welcome-sync-label');
+      const aboutBadge = document.getElementById('about-sync-badge');
+
+      if (isLive) {
+        pill.className = 'px-2 py-1.5 rounded-full text-[10px] font-bold flex items-center gap-1 transition active:scale-95 bg-emerald-100 text-emerald-800 dark:bg-emerald-950/90 dark:text-emerald-300 border border-emerald-300/60 dark:border-emerald-800';
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse';
+        text.textContent = 'Live Cloud';
+        if (wDot) wDot.className = 'w-2 h-2 rounded-full bg-emerald-500 animate-pulse';
+        if (wLabel) wLabel.textContent = 'Firebase Live Sync Active';
+        if (aboutBadge) {
+          aboutBadge.className = 'px-2.5 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 text-[10px] font-extrabold';
+          aboutBadge.textContent = 'Firebase Live Sync';
+        }
+      } else {
+        pill.className = 'px-2 py-1.5 rounded-full text-[10px] font-bold flex items-center gap-1 transition active:scale-95 bg-amber-100 text-amber-800 dark:bg-amber-950/80 dark:text-amber-300 border border-amber-300/60 dark:border-amber-800';
+        dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse';
+        text.textContent = 'Demo Sync';
+        if (wDot) wDot.className = 'w-2 h-2 rounded-full bg-amber-500';
+        if (wLabel) wLabel.textContent = 'Demo Sync • Connect Cloud';
+        if (aboutBadge) {
+          aboutBadge.className = 'px-2.5 py-1 rounded-full bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 text-[10px] font-extrabold';
+          aboutBadge.textContent = 'Local Live Demo';
+        }
+      }
+    };
+
+    function getAllChapters() {
+      // Custom teacher-uploaded chapters appear first at the top
+      return [...window.appState.customChapters, ...DEFAULT_CHAPTERS];
+    }
+
+    // =========================================================================
+    // 4. INITIALIZATION, THEME & NAVIGATION
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      if (localStorage.getItem('sc_theme') === 'dark') {
+        document.documentElement.classList.add('dark');
+      }
+      updateClock();
+      setInterval(updateClock, 30000);
+
+      if (window.appState.role) {
+        launchMainInterface();
+      } else {
+        document.getElementById('screen-welcome').classList.remove('hidden');
+      }
+      lucide.createIcons();
+    });
+
+    function updateClock() {
+      const now = new Date();
+      const hrs = String(now.getHours()).padStart(2, '0');
+      const mins = String(now.getMinutes()).padStart(2, '0');
+      const el = document.getElementById('status-clock');
+      if (el) el.textContent = `${hrs}:${mins}`;
+    }
+
+    function toggleTheme() {
+      document.documentElement.classList.toggle('dark');
+      const isDark = document.documentElement.classList.contains('dark');
+      localStorage.setItem('sc_theme', isDark ? 'dark' : 'light');
+      lucide.createIcons();
+    }
+
+    function showToast(msg) {
+      const banner = document.getElementById('toast-banner');
+      document.getElementById('toast-message').textContent = msg;
+      banner.classList.remove('opacity-0', '-translate-y-3');
+      banner.classList.add('opacity-100', 'translate-y-0');
+      setTimeout(() => {
+        banner.classList.add('opacity-0', '-translate-y-3');
+        banner.classList.remove('opacity-100', 'translate-y-0');
+      }, 2800);
+    }
+
+    function enterAsStudent(classNum) {
+      window.appState.role = 'student';
+      window.appState.studentClass = classNum;
+      window.appState.subFilterClass = classNum;
+      window.appState.quizClass = classNum;
+      window.appState.activeTab = 'home';
+      window.saveAppState();
+      launchMainInterface();
+      showToast(`Class ${classNum} Auto-Sync Active`);
+    }
+
+    function returnToWelcome() {
+      window.appState.role = null;
+      window.saveAppState();
+      document.getElementById('top-app-bar').classList.add('hidden');
+      document.getElementById('bottom-nav').classList.add('hidden');
+      ['tab-home', 'tab-subjects', 'tab-practice', 'tab-about'].forEach(id => {
+        document.getElementById(id).classList.add('hidden');
+      });
+      document.getElementById('screen-welcome').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function launchMainInterface() {
+      document.getElementById('screen-welcome').classList.add('hidden');
+      document.getElementById('top-app-bar').classList.remove('hidden');
+      document.getElementById('bottom-nav').classList.remove('hidden');
+      updateHeaderPill();
+      switchTab(window.appState.activeTab || 'home');
+    }
+
+    function updateHeaderPill() {
+      const label = document.getElementById('role-pill-label');
+      const btn = document.getElementById('role-pill-btn');
+      if (window.appState.role === 'teacher') {
+        label.textContent = 'Teacher';
+        btn.className = 'px-2 py-1.5 rounded-full text-[10px] font-bold flex items-center gap-1 transition-all active:scale-95 bg-[#89F8C7] text-[#005138] dark:bg-[#005138] dark:text-[#89F8C7]';
+      } else {
+        label.textContent = `Class ${window.appState.studentClass}`;
+        btn.className = 'px-2 py-1.5 rounded-full text-[10px] font-bold flex items-center gap-1 transition-all active:scale-95 bg-[#D1E4FF] text-[#00497D] dark:bg-[#00497D] dark:text-[#D1E4FF]';
+      }
+    }
+
+    function handleHeaderRoleClick() {
+      if (window.appState.role === 'student' && window.appState.studentClass === 9) {
+        enterAsStudent(10);
+      } else if (window.appState.role === 'student' && window.appState.studentClass === 10) {
+        if (window.appState.teacherVerified) {
+          window.appState.role = 'teacher';
+          window.saveAppState();
+          updateHeaderPill();
+          renderCurrentTab();
+          showToast('Switched to Mubark Ahmad (Teacher)');
+        } else {
+          openTeacherLoginModal();
+        }
+      } else {
+        enterAsStudent(9);
+      }
+    }
+
+    function switchTab(tabName) {
+      window.appState.activeTab = tabName;
+      window.saveAppState();
+
+      ['home', 'subjects', 'practice', 'about'].forEach(t => {
+        const sec = document.getElementById(`tab-${t}`);
+        const nav = document.getElementById(`nav-${t}`);
+        const pill = nav.querySelector('.nav-pill');
+        const text = nav.querySelector('span');
+
+        if (t === tabName) {
+          sec.classList.remove('hidden');
+          pill.className = 'nav-pill px-4 py-1 rounded-full bg-[#D1E4FF] dark:bg-[#00497D] text-[#0061A4] dark:text-[#9ECAFF] transition';
+          text.className = 'text-[10px] font-extrabold mt-1 text-[#0061A4] dark:text-[#9ECAFF]';
+        } else {
+          sec.classList.add('hidden');
+          pill.className = 'nav-pill px-4 py-1 rounded-full text-slate-500 dark:text-slate-400 transition';
+          text.className = 'text-[10px] font-semibold mt-1 text-slate-500 dark:text-slate-400';
+        }
+      });
+
+      document.getElementById('main-scroll').scrollTop = 0;
+      renderCurrentTab();
+    }
+
+    function renderCurrentTab() {
+      if (window.appState.activeTab === 'home') renderHome();
+      if (window.appState.activeTab === 'subjects') renderSubjects();
+      if (window.appState.activeTab === 'practice') renderPractice();
+      lucide.createIcons();
+    }
+
+    // =========================================================================
+    // 5. TEACHER LOGIN MODAL & CLOUD SYNC SETTINGS MODAL
+    // =========================================================================
+    function openTeacherLoginModal() {
+      if (window.appState.teacherVerified) {
+        window.appState.role = 'teacher';
+        window.appState.activeTab = 'home';
+        window.saveAppState();
+        launchMainInterface();
+        showToast('Welcome back, Mubark Ahmad!');
+        return;
+      }
+
+      const isLive = window.CloudEngine && window.CloudEngine.isLiveFirebase;
+      const fbForm = document.getElementById('firebase-teacher-form');
+      const demoForm = document.getElementById('demo-teacher-form');
+      const modeBanner = document.getElementById('login-mode-banner');
+
+      if (isLive) {
+        fbForm.classList.remove('hidden');
+        demoForm.classList.add('hidden');
+        modeBanner.innerHTML = 'Connected to <strong>Firebase Authentication</strong>. Sign in with your registered Educator credentials.';
+      } else {
+        fbForm.classList.add('hidden');
+        demoForm.classList.remove('hidden');
+        modeBanner.innerHTML = 'Running in <strong>Local Live Demo Mode</strong>. Use passcode <code class="font-mono font-bold text-[#0061A4] dark:text-[#9ECAFF]">wanpora</code> or tap 1-Tap Demo Sign-In.';
+      }
+
+      document.getElementById('teacher-login-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeTeacherLoginModal() {
+      document.getElementById('teacher-login-modal').classList.add('hidden');
+    }
+
+    async function handleTeacherFirebaseLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('teacher-email').value.trim();
+      const password = document.getElementById('teacher-password').value;
+      const errEl = document.getElementById('teacher-login-error');
+      errEl.classList.add('hidden');
+
+      try {
+        await window.CloudEngine.loginTeacherEmail(email, password);
+        completeTeacherAuthentication();
+      } catch (err) {
+        errEl.textContent = err.message || 'Authentication failed. Check credentials.';
+        errEl.classList.remove('hidden');
+      }
+    }
+
+    function handleTeacherDemoLogin(e) {
+      e.preventDefault();
+      const code = document.getElementById('demo-passcode').value.trim().toLowerCase();
+      const errEl = document.getElementById('demo-login-error');
+      if (code === 'wanpora' || code === 'mubark' || code === '1234') {
+        errEl.classList.add('hidden');
+        completeTeacherAuthentication();
+      } else {
+        errEl.textContent = 'Invalid passcode. Hint: use "wanpora"';
+        errEl.classList.remove('hidden');
+      }
+    }
+
+    function instantDemoTeacherSignIn() {
+      completeTeacherAuthentication();
+    }
+
+    function completeTeacherAuthentication() {
+      window.appState.teacherVerified = true;
+      window.appState.role = 'teacher';
+      window.appState.activeTab = 'home';
+      window.saveAppState();
+      closeTeacherLoginModal();
+      launchMainInterface();
+      showToast('Verified: Mubark Ahmad • Educator at HS WANPORA');
+    }
+
+    async function logoutTeacher() {
+      window.appState.teacherVerified = false;
+      window.appState.role = null;
+      window.saveAppState();
+      if (window.CloudEngine) {
+        await window.CloudEngine.logoutTeacherFirebase();
+      }
+      returnToWelcome();
+      showToast('Signed out of Teacher Studio');
+    }
+
+    // Cloud Sync Modal Functions
+    function openCloudSyncModal() {
+      const existing = localStorage.getItem('smart_classroom_firebase_config') || '';
+      document.getElementById('firebase-config-input').value = existing;
+      document.getElementById('firebase-config-error').classList.add('hidden');
+      document.getElementById('cloud-sync-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeCloudSyncModal() {
+      document.getElementById('cloud-sync-modal').classList.add('hidden');
+    }
+
+    async function saveFirebaseConfig(e) {
+      e.preventDefault();
+      const raw = document.getElementById('firebase-config-input').value.trim();
+      const errEl = document.getElementById('firebase-config-error');
+      errEl.classList.add('hidden');
+
+      try {
+        // Support pasting either pure JSON or JS object snippet
+        let cleaned = raw;
+        if (cleaned.includes('{')) {
+          cleaned = cleaned.slice(cleaned.indexOf('{'), cleaned.lastIndexOf('}') + 1);
+        }
+        const parsed = JSON.parse(cleaned);
+        if (!parsed.apiKey || !parsed.databaseURL || !parsed.projectId) {
+          throw new Error('Config must include apiKey, databaseURL, and projectId.');
+        }
+        localStorage.setItem('smart_classroom_firebase_config', JSON.stringify(parsed));
+        await window.CloudEngine.connectFirebase(parsed);
+        closeCloudSyncModal();
+        showToast('Firebase Live Sync Connected!');
+      } catch (err) {
+        errEl.textContent = 'Invalid JSON config: ' + err.message;
+        errEl.classList.remove('hidden');
+      }
+    }
+
+    function clearFirebaseConfig() {
+      localStorage.removeItem('smart_classroom_firebase_config');
+      if (window.CloudEngine) {
+        window.CloudEngine.isLiveFirebase = false;
+      }
+      window.updateSyncStatusUI(false);
+      closeCloudSyncModal();
+      showToast('Switched to Local Live Demo Sync');
+    }
+
+    // =========================================================================
+    // 6. HOME DASHBOARD (STUDENT AUTO-SYNC & TEACHER STUDIO)
+    // =========================================================================
+    function renderHome() {
+      const studentView = document.getElementById('home-student-view');
+      const teacherView = document.getElementById('home-teacher-view');
+
+      if (window.appState.role === 'teacher') {
+        studentView.classList.add('hidden');
+        teacherView.classList.remove('hidden');
+        renderTeacherDashboard();
+      } else {
+        teacherView.classList.add('hidden');
+        studentView.classList.remove('hidden');
+        renderStudentDashboard();
+      }
+    }
+
+    function switchStudentClass() {
+      const nextClass = window.appState.studentClass === 9 ? 10 : 9;
+      window.appState.studentClass = nextClass;
+      window.appState.subFilterClass = nextClass;
+      window.appState.quizClass = nextClass;
+      window.saveAppState();
+      updateHeaderPill();
+      renderStudentDashboard();
+      showToast(`Switched to Class ${nextClass}`);
+      lucide.createIcons();
+    }
+
+    function openSubjectFromHome(subjectType) {
+      window.appState.subFilterClass = window.appState.studentClass;
+      window.appState.subFilterType = subjectType;
+      switchTab('subjects');
+    }
+
+    function renderStudentDashboard() {
+      const cls = window.appState.studentClass;
+      document.getElementById('student-class-badge').textContent = `Class ${cls} • Auto-Sync Active`;
+      document.getElementById('hero-class-num').textContent = cls;
+
+      const chapters = getAllChapters().filter(c => Number(c.classLevel) === Number(cls));
+      const itChaps = chapters.filter(c => c.subject === 'IT');
+      const mathChaps = chapters.filter(c => c.subject === 'MATH');
+
+      const itDone = itChaps.filter(c => window.appState.completedChapters.includes(c.id)).length;
+      const mathDone = mathChaps.filter(c => window.appState.completedChapters.includes(c.id)).length;
+      const totalDone = itDone + mathDone;
+      const totalPct = chapters.length ? Math.round((totalDone / chapters.length) * 100) : 0;
+
+      document.getElementById('overall-progress-text').textContent = `${totalPct}% (${totalDone}/${chapters.length})`;
+      document.getElementById('overall-progress-bar').style.width = `${totalPct}%`;
+
+      document.getElementById('home-it-count').textContent = `${itDone}/${itChaps.length} Chapters`;
+      document.getElementById('home-it-bar').style.width = `${itChaps.length ? (itDone / itChaps.length) * 100 : 0}%`;
+
+      document.getElementById('home-math-count').textContent = `${mathDone}/${mathChaps.length} Chapters`;
+      document.getElementById('home-math-bar').style.width = `${mathChaps.length ? (mathDone / mathChaps.length) * 100 : 0}%`;
+
+      // Render Announcements
+      const annList = document.getElementById('student-announcements-list');
+      const relevantAnns = window.appState.announcements.filter(
+        a => a.classLevel === 'ALL' || String(a.classLevel) === String(cls)
+      );
+      annList.innerHTML = relevantAnns.map(a => `
+        <div class="p-3.5 rounded-2xl bg-white dark:bg-mdSurface-cardDark border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-1.5">
+          <div class="flex items-center justify-between text-[10px] font-bold">
+            <span class="px-2 py-0.5 rounded-full bg-blue-100 dark:bg-blue-950 text-[#0061A4] dark:text-[#9ECAFF]">
+              ${a.classLevel === 'ALL' ? 'Class 9 & 10' : 'Class ' + a.classLevel}
+            </span>
+            <span class="text-slate-400">${escapeHTML(a.date || 'Live')}</span>
+          </div>
+          ${a.title ? `<h4 class="text-xs font-extrabold text-slate-900 dark:text-white">${escapeHTML(a.title)}</h4>` : ''}
+          <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">${escapeHTML(a.text)}</p>
+          <p class="text-[10px] font-semibold text-slate-400">— ${escapeHTML(a.author || 'Mubark Ahmad • Educator at HS WANPORA')}</p>
+        </div>
+      `).join('');
+
+      // Render Assignments
+      const taskList = document.getElementById('student-assignments-list');
+      const relevantTasks = window.appState.assignments.filter(t => Number(t.classLevel) === Number(cls));
+      if (!relevantTasks.length) {
+        taskList.innerHTML = `<p class="text-xs text-slate-400 p-3 text-center">No pending assignments for Class ${cls}.</p>`;
+      } else {
+        taskList.innerHTML = relevantTasks.map(t => {
+          const isSub = window.appState.submittedTasks.includes(t.id);
+          const subBadge = t.subject === 'IT'
+            ? 'bg-[#D1E4FF] text-[#00497D] dark:bg-[#00497D] dark:text-[#D1E4FF]'
+            : 'bg-[#89F8C7] text-[#005138] dark:bg-[#005138] dark:text-[#89F8C7]';
+          return `
+            <div class="p-3.5 rounded-2xl bg-white dark:bg-mdSurface-cardDark border border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold ${subBadge}">${t.subject === 'IT' ? 'IT/ITES' : 'Maths'}</span>
+                  <span class="text-[10px] text-slate-400 font-mono">Due: ${escapeHTML(t.due)}</span>
+                </div>
+                <h4 class="text-xs font-bold mt-1 text-slate-800 dark:text-slate-100 ${isSub ? 'line-through opacity-60' : ''}">${escapeHTML(t.title)}</h4>
+                ${t.desc ? `<p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-2">${escapeHTML(t.desc)}</p>` : ''}
+              </div>
+              <button onclick="toggleTaskSubmitted('${t.id}')" class="shrink-0 px-3 py-1.5 rounded-xl text-[11px] font-bold transition active:scale-95 ${
+                isSub
+                  ? 'bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300'
+                  : 'bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900'
+              }">
+                ${isSub ? 'Done ✓' : 'Complete'}
+              </button>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function toggleTaskSubmitted(taskId) {
+      if (window.appState.submittedTasks.includes(taskId)) {
+        window.appState.submittedTasks = window.appState.submittedTasks.filter(id => id !== taskId);
+        showToast('Marked as Pending');
+      } else {
+        window.appState.submittedTasks.push(taskId);
+        showToast('Homework Completed!');
+      }
+      window.saveAppState();
+      renderStudentDashboard();
+    }
+
+    // Teacher Studio Functions
+    function renderTeacherDashboard() {
+      document.getElementById('stat-total-chapters').textContent = getAllChapters().length;
+      document.getElementById('stat-total-tasks').textContent = window.appState.assignments.length;
+      document.getElementById('stat-total-notices').textContent = window.appState.announcements.length;
+
+      const feed = document.getElementById('teacher-feed-list');
+      const customItems = [
+        ...window.appState.customChapters.map(c => ({
+          id: c.id,
+          node: 'lessons',
+          tag: `Study Note • Class ${c.classLevel} (${c.subject})`,
+          title: c.title,
+          deletable: true
+        })),
+        ...window.appState.assignments.filter(t => !t.isDefault).map(t => ({
+          id: t.id,
+          node: 'assignments',
+          tag: `Homework • Class ${t.classLevel} (${t.subject})`,
+          title: t.title,
+          deletable: true
+        })),
+        ...window.appState.announcements.filter(a => !a.isDefault).map(a => ({
+          id: a.id,
+          node: 'notices',
+          tag: `Notice • ${a.classLevel === 'ALL' ? 'Class 9 & 10' : 'Class ' + a.classLevel}`,
+          title: a.title || a.text,
+          deletable: true
+        }))
+      ];
+
+      if (!customItems.length) {
+        feed.innerHTML = `<div class="p-4 rounded-2xl bg-white dark:bg-mdSurface-cardDark border border-dashed border-slate-300 dark:border-slate-700 text-center text-xs text-slate-400">
+          No custom items published yet. Use the Studio above to broadcast Study Notes, Homework, or Notices to students!
+        </div>`;
+        return;
+      }
+
+      feed.innerHTML = customItems.map(item => `
+        <div class="p-3 rounded-2xl bg-white dark:bg-mdSurface-cardDark border border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <span class="text-[10px] font-extrabold text-emerald-600 dark:text-emerald-400">${item.tag}</span>
+            <p class="text-xs font-bold truncate mt-0.5">${escapeHTML(item.title)}</p>
+          </div>
+          <button onclick="deletePublishedItem('${item.node}', '${item.id}')" title="Delete Item" class="p-2 rounded-xl bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 hover:bg-rose-100 shrink-0">
+            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function showTeacherForm(type) {
+      ['chapter', 'task', 'notice'].forEach(f => {
+        const form = document.getElementById(`form-teacher-${f}`);
+        const btn = document.getElementById(`t-btn-${f}`);
+        if (f === type) {
+          form.classList.remove('hidden');
+          btn.className = 'p-2.5 rounded-2xl text-[11px] font-bold bg-[#0061A4] text-white shadow-sm transition';
+        } else {
+          form.classList.add('hidden');
+          btn.className = 'p-2.5 rounded-2xl text-[11px] font-bold bg-white dark:bg-mdSurface-cardDark text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-800 transition';
+        }
+      });
+    }
+
+    async function handleAddChapter(e) {
+      e.preventDefault();
+      const classLevel = Number(document.getElementById('chap-class').value);
+      const subject = document.getElementById('chap-subject').value;
+      const title = document.getElementById('chap-title').value.trim();
+      const conceptsRaw = document.getElementById('chap-concepts').value.trim();
+      const formula = document.getElementById('chap-formula').value.trim();
+      const example = document.getElementById('chap-example').value.trim();
+      const resourceUrl = document.getElementById('chap-url').value.trim();
+
+      const concepts = conceptsRaw.split('\n').map(s => s.trim()).filter(Boolean);
+      const newLesson = {
+        id: 'custom-' + Date.now(),
+        classLevel,
+        subject,
+        title,
+        summary: concepts[0] || 'Uploaded by Mubark Ahmad • Educator at HS WANPORA',
+        concepts,
+        formula,
+        example,
+        resourceUrl,
+        isCustom: true,
+        author: 'Mubark Ahmad • Educator at HS WANPORA'
+      };
+
+      await window.CloudEngine.publishItem(
+        'lessons',
+        newLesson,
+        () => {
+          window.appState.customChapters.unshift(newLesson);
+          window.saveAppState();
+          renderTeacherDashboard();
+        },
+        `New Class ${classLevel} ${subject} note from Mubark Ahmad!`
+      );
+
+      e.target.reset();
+      renderTeacherDashboard();
+      lucide.createIcons();
+      showToast(`Published to Class ${classLevel} Students!`);
+    }
+
+    async function handlePostTask(e) {
+      e.preventDefault();
+      const cls = Number(document.getElementById('task-class').value);
+      const subject = document.getElementById('task-subject').value;
+      const title = document.getElementById('task-title').value.trim();
+      const desc = document.getElementById('task-desc').value.trim();
+      const due = document.getElementById('task-due').value;
+      if (!title || !due) return;
+
+      const newTask = {
+        id: 'task-' + Date.now(),
+        classLevel: cls,
+        subject,
+        title,
+        desc,
+        due,
+        isCustom: true
+      };
+
+      await window.CloudEngine.publishItem(
+        'assignments',
+        newTask,
+        () => {
+          window.appState.assignments.unshift(newTask);
+          window.saveAppState();
+          renderTeacherDashboard();
+        },
+        `New Class ${cls} Homework from Mubark Ahmad!`
+      );
+
+      e.target.reset();
+      renderTeacherDashboard();
+      lucide.createIcons();
+      showToast(`Homework Broadcasted to Class ${cls}!`);
+    }
+
+    async function handlePostNotice(e) {
+      e.preventDefault();
+      const cls = document.getElementById('notice-class').value;
+      const title = document.getElementById('notice-title').value.trim();
+      const text = document.getElementById('notice-text').value.trim();
+      if (!text) return;
+
+      const newNotice = {
+        id: 'ann-' + Date.now(),
+        classLevel: cls,
+        title,
+        text,
+        author: 'Mubark Ahmad • Educator at HS WANPORA',
+        date: 'Just now',
+        isCustom: true
+      };
+
+      await window.CloudEngine.publishItem(
+        'notices',
+        newNotice,
+        () => {
+          window.appState.announcements.unshift(newNotice);
+          window.saveAppState();
+          renderTeacherDashboard();
+        },
+        'New School Notice from Mubark Ahmad!'
+      );
+
+      e.target.reset();
+      renderTeacherDashboard();
+      lucide.createIcons();
+      showToast('Notice Published to Student Boards!');
+    }
+
+    async function deletePublishedItem(node, itemId) {
+      await window.CloudEngine.deleteItem(node, itemId, () => {
+        if (node === 'lessons') {
+          window.appState.customChapters = window.appState.customChapters.filter(c => c.id !== itemId);
+        } else if (node === 'assignments') {
+          window.appState.assignments = window.appState.assignments.filter(t => t.id !== itemId);
+        } else if (node === 'notices') {
+          window.appState.announcements = window.appState.announcements.filter(a => a.id !== itemId);
+        }
+        window.saveAppState();
+        renderTeacherDashboard();
+      });
+      renderTeacherDashboard();
+      lucide.createIcons();
+      showToast('Removed published item');
+    }
+
+    // =========================================================================
+    // 7. SUBJECTS & STUDY SHEET MODAL RENDERING
+    // =========================================================================
+    function setSubjectFilterClass(cls) {
+      window.appState.subFilterClass = cls;
+      window.saveAppState();
+      renderSubjects();
+      lucide.createIcons();
+    }
+
+    function setSubjectFilterType(type) {
+      window.appState.subFilterType = type;
+      window.saveAppState();
+      renderSubjects();
+      lucide.createIcons();
+    }
+
+    function renderSubjects() {
+      [9, 10].forEach(c => {
+        const btn = document.getElementById(`sub-class-${c}`);
+        btn.className = window.appState.subFilterClass === c
+          ? 'py-2 rounded-xl text-xs font-bold transition bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm'
+          : 'py-2 rounded-xl text-xs font-bold transition text-slate-600 dark:text-slate-400';
+      });
+
+      ['ALL', 'IT', 'MATH'].forEach(t => {
+        const chip = document.getElementById(`sub-type-${t}`);
+        chip.className = window.appState.subFilterType === t
+          ? 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-slate-900 dark:bg-white text-white dark:text-slate-900 transition flex items-center gap-1.5 shrink-0'
+          : 'px-3.5 py-1.5 rounded-full text-xs font-bold bg-white dark:bg-mdSurface-cardDark text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 transition flex items-center gap-1.5 shrink-0';
+      });
+
+      const filtered = getAllChapters().filter(ch => {
+        const matchClass = Number(ch.classLevel) === Number(window.appState.subFilterClass);
+        const matchSub = window.appState.subFilterType === 'ALL' || ch.subject === window.appState.subFilterType;
+        return matchClass && matchSub;
+      });
+
+      const container = document.getElementById('chapters-container');
+      container.innerHTML = filtered.map(ch => {
+        const isDone = window.appState.completedChapters.includes(ch.id);
+        const isIT = ch.subject === 'IT';
+        const isNewTeacherNote = Boolean(ch.isCustom || ch.firebaseKey);
+        const pillClass = isIT
+          ? 'bg-[#D1E4FF] text-[#00497D] dark:bg-[#00497D] dark:text-[#D1E4FF]'
+          : 'bg-[#89F8C7] text-[#005138] dark:bg-[#005138] dark:text-[#89F8C7]';
+
+        return `
+          <div onclick="openStudySheet('${ch.id}')" class="cursor-pointer p-4 rounded-3xl bg-white dark:bg-mdSurface-cardDark border ${isNewTeacherNote ? 'border-emerald-400/70 dark:border-emerald-600/70' : 'border-slate-200/80 dark:border-slate-800'} hover:border-[#0061A4] dark:hover:border-[#9ECAFF] transition shadow-xs active:scale-[0.99]">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold ${pillClass}">
+                  ${isIT ? 'IT / ITES' : 'Mathematics'}
+                </span>
+                ${isNewTeacherNote ? '<span class="px-2 py-0.5 rounded-full text-[9px] font-extrabold bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">NEW • By Mubark Ahmad</span>' : ''}
+              </div>
+              ${isDone
+                ? '<span class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1"><i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> Completed</span>'
+                : '<span class="text-[11px] font-semibold text-slate-400 flex items-center gap-1">Study Note <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i></span>'}
+            </div>
+            <h3 class="text-sm font-extrabold text-slate-900 dark:text-white mt-2">${escapeHTML(ch.title)}</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">${escapeHTML(ch.summary)}</p>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openStudySheet(chapterId) {
+      const ch = getAllChapters().find(c => c.id === chapterId);
+      if (!ch) return;
+      currentModalChapterId = chapterId;
+
+      const isIT = ch.subject === 'IT';
+      const badge = document.getElementById('modal-chap-badge');
+      badge.textContent = `Class ${ch.classLevel} • ${isIT ? 'IT / ITES' : 'Mathematics'}`;
+      badge.className = `px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase ${
+        isIT
+          ? 'bg-[#D1E4FF] text-[#00497D] dark:bg-[#00497D] dark:text-[#D1E4FF]'
+          : 'bg-[#89F8C7] text-[#005138] dark:bg-[#005138] dark:text-[#89F8C7]'
+      }`;
+
+      const authorBadge = document.getElementById('modal-chap-author-badge');
+      if (ch.isCustom || ch.firebaseKey) {
+        authorBadge.classList.remove('hidden');
+      } else {
+        authorBadge.classList.add('hidden');
+      }
+
+      document.getElementById('modal-chap-title').textContent = ch.title;
+      document.getElementById('modal-formula-label').textContent = isIT
+        ? 'LibreOffice Shortcut Keys & Syntax'
+        : 'Key Mathematical Formulas';
+
+      document.getElementById('modal-chap-concepts').innerHTML = (ch.concepts || [])
+        .map(c => `<li>${escapeHTML(c)}</li>`)
+        .join('');
+      document.getElementById('modal-chap-formula').textContent = ch.formula || '';
+      document.getElementById('modal-chap-example').textContent = ch.example || '';
+
+      const resBox = document.getElementById('modal-resource-box');
+      const resLink = document.getElementById('modal-resource-link');
+      if (ch.resourceUrl) {
+        resLink.href = ch.resourceUrl;
+        resBox.classList.remove('hidden');
+      } else {
+        resBox.classList.add('hidden');
+      }
+
+      updateModalCompleteButton();
+      document.getElementById('study-sheet-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function updateModalCompleteButton() {
+      const isDone = window.appState.completedChapters.includes(currentModalChapterId);
+      const btn = document.getElementById('modal-complete-btn');
+      const txt = document.getElementById('modal-complete-text');
+
+      if (isDone) {
+        btn.className = 'w-full py-3 rounded-2xl font-bold text-xs flex items-center justify-center gap-2 transition active:scale-98 bg-emerald-600 text-white';
+        txt.textContent = 'Completed ✓ (Tap to Undo)';
+      } else {
+        btn.className = 'w-full py-3 rounded-2xl font-bold text-xs flex items-center justify-center gap-2 transition active:scale-98 bg-[#0061A4] text-white';
+        txt.textContent = 'Mark Chapter Completed';
+      }
+    }
+
+    function toggleChapterCompletionFromModal() {
+      if (!currentModalChapterId) return;
+      if (window.appState.completedChapters.includes(currentModalChapterId)) {
+        window.appState.completedChapters = window.appState.completedChapters.filter(id => id !== currentModalChapterId);
+        showToast('Chapter marked incomplete');
+      } else {
+        window.appState.completedChapters.push(currentModalChapterId);
+        showToast('Chapter Completed! Great work.');
+      }
+      window.saveAppState();
+      updateModalCompleteButton();
+      renderSubjects();
+      lucide.createIcons();
+    }
+
+    function closeStudySheet() {
+      document.getElementById('study-sheet-modal').classList.add('hidden');
+      currentModalChapterId = null;
+    }
+
+    // =========================================================================
+    // 8. INTERACTIVE MCQ QUIZ ENGINE
+    // =========================================================================
+    function setQuizClass(cls) {
+      window.appState.quizClass = cls;
+      window.saveAppState();
+      resetCurrentQuiz();
+    }
+
+    function setQuizSubject(sub) {
+      window.appState.quizSubject = sub;
+      window.saveAppState();
+      resetCurrentQuiz();
+    }
+
+    function resetCurrentQuiz() {
+      quizState = { index: 0, score: 0, answered: false };
+      document.getElementById('quiz-summary-card').classList.add('hidden');
+      document.getElementById('quiz-card').classList.remove('hidden');
+      renderPractice();
+      lucide.createIcons();
+    }
+
+    function getActiveQuizQuestions() {
+      return QUIZ_BANK.filter(
+        q => q.classLevel === window.appState.quizClass && q.subject === window.appState.quizSubject
+      );
+    }
+
+    function renderPractice() {
+      [9, 10].forEach(c => {
+        document.getElementById(`quiz-class-${c}`).className =
+          window.appState.quizClass === c
+            ? 'py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-700 shadow-sm'
+            : 'py-1.5 rounded-xl text-xs font-bold text-slate-500';
+      });
+      ['IT', 'MATH'].forEach(s => {
+        document.getElementById(`quiz-sub-${s}`).className =
+          window.appState.quizSubject === s
+            ? 'py-1.5 rounded-xl text-xs font-bold bg-white dark:bg-slate-700 shadow-sm'
+            : 'py-1.5 rounded-xl text-xs font-bold text-slate-500';
+      });
+
+      const key = `${window.appState.quizClass}-${window.appState.quizSubject}`;
+      const best = window.appState.bestScores[key] || 0;
+      const questions = getActiveQuizQuestions();
+      document.getElementById('quiz-best-badge').textContent = `Best: ${best}/${questions.length}`;
+
+      if (quizState.index >= questions.length) {
+        showQuizSummary(questions.length);
+        return;
+      }
+
+      const currentQ = questions[quizState.index];
+      document.getElementById('quiz-q-counter').textContent = `Question ${quizState.index + 1} of ${questions.length}`;
+      document.getElementById('quiz-live-score').textContent = `Score: ${quizState.score}`;
+      document.getElementById('quiz-progress-bar').style.width = `${((quizState.index + 1) / questions.length) * 100}%`;
+      document.getElementById('quiz-question-text').textContent = currentQ.q;
+
+      document.getElementById('quiz-explanation-box').classList.add('hidden');
+      document.getElementById('quiz-next-btn').classList.add('hidden');
+
+      const optList = document.getElementById('quiz-options-list');
+      const letters = ['A', 'B', 'C', 'D'];
+      optList.innerHTML = currentQ.options.map((opt, idx) => `
+        <button onclick="selectQuizOption(${idx})" id="quiz-opt-${idx}" class="w-full p-3 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/60 hover:border-[#0061A4] text-left text-xs font-semibold flex items-center gap-3 transition active:scale-[0.99]">
+          <span class="w-6 h-6 rounded-full bg-white dark:bg-slate-700 border border-slate-200 dark:border-slate-600 flex items-center justify-center text-[11px] font-extrabold shrink-0">${letters[idx]}</span>
+          <span>${escapeHTML(opt)}</span>
+        </button>
+      `).join('');
+    }
+
+    function selectQuizOption(selectedIdx) {
+      if (quizState.answered) return;
+      quizState.answered = true;
+
+      const questions = getActiveQuizQuestions();
+      const currentQ = questions[quizState.index];
+      const isCorrect = selectedIdx === currentQ.answer;
+
+      if (isCorrect) quizState.score++;
+      document.getElementById('quiz-live-score').textContent = `Score: ${quizState.score}`;
+
+      currentQ.options.forEach((_, idx) => {
+        const btn = document.getElementById(`quiz-opt-${idx}`);
+        btn.disabled = true;
+        if (idx === currentQ.answer) {
+          btn.className = 'w-full p-3 rounded-2xl border-2 border-emerald-500 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-900 dark:text-emerald-200 text-left text-xs font-bold flex items-center gap-3';
+        } else if (idx === selectedIdx && !isCorrect) {
+          btn.className = 'w-full p-3 rounded-2xl border-2 border-rose-500 bg-rose-50 dark:bg-rose-950/60 text-rose-900 dark:text-rose-200 text-left text-xs font-bold flex items-center gap-3';
+        } else {
+          btn.classList.add('opacity-50');
+        }
+      });
+
+      const expBox = document.getElementById('quiz-explanation-box');
+      const fbTitle = document.getElementById('quiz-feedback-title');
+      fbTitle.textContent = isCorrect ? '✓ Correct Answer!' : '✕ Incorrect';
+      fbTitle.className = isCorrect
+        ? 'font-extrabold text-emerald-600 dark:text-emerald-400'
+        : 'font-extrabold text-rose-600 dark:text-rose-400';
+      document.getElementById('quiz-explanation-text').textContent = currentQ.explanation;
+      expBox.classList.remove('hidden');
+
+      const nextBtn = document.getElementById('quiz-next-btn');
+      nextBtn.textContent = quizState.index + 1 < questions.length ? 'Next Question' : 'View Final Score';
+      nextBtn.classList.remove('hidden');
+    }
+
+    function nextQuizQuestion() {
+      quizState.index++;
+      quizState.answered = false;
+      renderPractice();
+      lucide.createIcons();
+    }
+
+    function showQuizSummary(total) {
+      document.getElementById('quiz-card').classList.add('hidden');
+      document.getElementById('quiz-summary-card').classList.remove('hidden');
+
+      const key = `${window.appState.quizClass}-${window.appState.quizSubject}`;
+      if (quizState.score > (window.appState.bestScores[key] || 0)) {
+        window.appState.bestScores[key] = quizState.score;
+        window.saveAppState();
+      }
+      document.getElementById('quiz-best-badge').textContent = `Best: ${window.appState.bestScores[key]}/${total}`;
+      document.getElementById('quiz-summary-subtitle').textContent = `Class ${window.appState.quizClass} • ${window.appState.quizSubject === 'IT' ? 'IT / ITES' : 'Mathematics'}`;
+      document.getElementById('quiz-final-score').textContent = `${quizState.score} / ${total}`;
+      lucide.createIcons();
+    }
+
+    function resetDemoData() {
+      localStorage.removeItem(STORAGE_KEY);
+      window.appState = JSON.parse(JSON.stringify(defaultState));
+      returnToWelcome();
+      showToast('App Data Reset to Default');
+    }
+
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+  </script>
+</body>
+</html>
